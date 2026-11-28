@@ -2,4 +2,8 @@
 name = "web-df"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "fastapi[all]>=0.165.0",
+    "jinja2>=3.1.6",
+    "starlette>=1.10.0",
+]
