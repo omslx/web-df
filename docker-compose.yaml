@@ -1,2 +1,18 @@
 services:
-  $END$
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: web-df
+
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      - ./data:/app/data
