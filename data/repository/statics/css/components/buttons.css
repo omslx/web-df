@@ -1,0 +1,372 @@
+/* =========================================================
+   DAROLFONUN SCHOOL
+   COMPONENT: BUTTONS
+   دکمه‌های عمومی سایت
+   ========================================================= */
+
+
+/* =========================================================
+   01. BASE BUTTON
+   ساختار پایه دکمه
+   ========================================================= */
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 24px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(32, 190, 180, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   02. PRIMARY BUTTON
+   دکمه اصلی
+   ========================================================= */
+
+.btn-primary {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    border-color: var(--color-primary-hover);
+    background: var(--color-primary-hover);
+    color: #ffffff;
+    box-shadow: 0 7px 20px rgba(32, 190, 180, 0.2);
+}
+
+
+/* =========================================================
+   03. SECONDARY BUTTON
+   دکمه ثانویه
+   ========================================================= */
+
+.btn-secondary {
+    border-color: var(--color-secondary);
+    background: var(--color-secondary);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    filter: brightness(0.94);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   04. OUTLINE BUTTON
+   دکمه با کادر
+   ========================================================= */
+
+.btn-outline {
+    border-color: var(--color-primary);
+    background: transparent;
+    color: var(--color-primary);
+}
+
+.btn-outline:hover {
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   05. GHOST BUTTON
+   دکمه ساده
+   ========================================================= */
+
+.btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--color-text);
+}
+
+.btn-ghost:hover {
+    background: var(--color-surface);
+    color: var(--color-primary);
+}
+
+
+/* =========================================================
+   06. DANGER BUTTON
+   دکمه عملیات حساس
+   ========================================================= */
+
+.btn-danger {
+    border-color: #dc4545;
+    background: #dc4545;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    border-color: #c83232;
+    background: #c83232;
+}
+
+
+/* =========================================================
+   07. SUCCESS BUTTON
+   دکمه موفقیت
+   ========================================================= */
+
+.btn-success {
+    border-color: #22a66a;
+    background: #22a66a;
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    border-color: #198b56;
+    background: #198b56;
+}
+
+
+/* =========================================================
+   08. BUTTON SIZES
+   اندازه‌های مختلف
+   ========================================================= */
+
+.btn-sm {
+    min-height: 36px;
+    padding: 7px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.btn-md {
+    min-height: 46px;
+    padding: 11px 24px;
+    font-size: 14px;
+}
+
+.btn-lg {
+    min-height: 54px;
+    padding: 14px 32px;
+    border-radius: 14px;
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   09. BUTTON WIDTH
+   عرض دکمه
+   ========================================================= */
+
+.btn-block {
+    width: 100%;
+}
+
+
+/* =========================================================
+   10. ICON BUTTON
+   دکمه آیکون‌دار
+   ========================================================= */
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 12px;
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   11. LOADING BUTTON
+   وضعیت بارگذاری
+   ========================================================= */
+
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.btn-loading::after {
+    width: 15px;
+    height: 15px;
+    border: 2px solid currentColor;
+    border-left-color: transparent;
+    border-radius: 50%;
+    content: "";
+    animation: button-spin 0.7s linear infinite;
+}
+
+@keyframes button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   12. DISABLED BUTTON
+   دکمه غیرفعال
+   ========================================================= */
+
+.btn:disabled,
+.btn-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   13. BUTTON GROUP
+   گروه دکمه‌ها
+   ========================================================= */
+
+.btn-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================================
+   14. HEADER BUTTON
+   دکمه اختصاصی هدر
+   ========================================================= */
+
+.header-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 20px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.header-contact-btn {
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.header-contact-btn:hover {
+    background: var(--color-primary-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   15. FORM BUTTON
+   دکمه فرم‌ها
+   ========================================================= */
+
+.form-submit-btn {
+    width: 100%;
+    min-height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.form-submit-btn:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.form-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   16. ACCESSIBILITY
+   دسترسی‌پذیری
+   ========================================================= */
+
+.btn:focus-visible,
+.header-action-btn:focus-visible,
+.form-submit-btn:focus-visible {
+    outline: 3px solid rgba(32, 190, 180, 0.4);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   17. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .btn-lg {
+        min-height: 48px;
+        padding: 11px 22px;
+        font-size: 14px;
+    }
+
+    .btn-group {
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        flex: 1;
+    }
+
+}
+
+
+/* =========================================================
+   END OF BUTTONS CSS
+   ========================================================= */

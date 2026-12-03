@@ -1,0 +1,464 @@
+/* =========================================================
+   DAROLFONUN SCHOOL
+   COMPONENT: CARDS
+   کارت‌های عمومی سایت
+   ========================================================= */
+
+
+/* =========================================================
+   01. BASE CARD
+   ساختار پایه کارت
+   ========================================================= */
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-background);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-card);
+}
+
+.card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.card-title {
+    margin-bottom: 12px;
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.card-description {
+    margin-bottom: 18px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+
+/* =========================================================
+   02. CARD IMAGE
+   تصویر کارت
+   ========================================================= */
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface);
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.card:hover .card-image {
+    transform: scale(1.05);
+}
+
+/*
+   BACKEND CONNECTION:
+   تصاویر کارت‌ها باید از URL دریافتی از API بارگذاری شوند.
+   برای نمونه:
+   item.image_url
+*/
+
+
+/* =========================================================
+   03. FIELD CARD
+   کارت رشته تحصیلی
+   ========================================================= */
+
+.field-card {
+    height: 100%;
+}
+
+.field-card .card-image-wrapper {
+    aspect-ratio: 16 / 10;
+}
+
+.field-card-category {
+    display: inline-flex;
+    width: fit-content;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    border-radius: 30px;
+    background: rgba(32, 190, 180, 0.12);
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.field-card-title {
+    font-size: 18px;
+}
+
+.field-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   04. NEWS CARD
+   کارت اخبار
+   ========================================================= */
+
+.news-card {
+    height: 100%;
+}
+
+.news-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.news-card-date {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.news-card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.news-card-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.news-card-link {
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   05. ANNOUNCEMENT CARD
+   کارت اطلاعیه
+   ========================================================= */
+
+.announcement-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.announcement-card-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(32, 190, 180, 0.12);
+    color: var(--color-primary);
+    font-size: 23px;
+}
+
+.announcement-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.announcement-card-title {
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.announcement-card-description {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.announcement-card-date {
+    margin-top: 12px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   06. TEACHER CARD
+   کارت هنرآموز
+   ========================================================= */
+
+.teacher-card {
+    align-items: center;
+    text-align: center;
+}
+
+.teacher-card-image-wrapper {
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    margin: 25px auto 10px;
+    border: 4px solid rgba(32, 190, 180, 0.15);
+    border-radius: 50%;
+    background: var(--color-surface);
+}
+
+.teacher-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.teacher-card-name {
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.teacher-card-role {
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.teacher-card-description {
+    margin-top: 12px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   07. DEVELOPER CARD
+   کارت توسعه‌دهندگان
+   ========================================================= */
+
+.developer-card {
+    align-items: center;
+    text-align: center;
+}
+
+.developer-card-image-wrapper {
+    width: 135px;
+    height: 135px;
+    overflow: hidden;
+    margin: 25px auto 12px;
+    border-radius: 50%;
+    background: var(--color-surface);
+}
+
+.developer-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.developer-card-name {
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.developer-card-position {
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.developer-card-username {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   08. STATUS BADGES
+   برچسب وضعیت
+   ========================================================= */
+
+.card-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.card-badge-primary {
+    background: rgba(32, 190, 180, 0.12);
+    color: var(--color-primary);
+}
+
+.card-badge-success {
+    background: rgba(34, 180, 110, 0.12);
+    color: #22a66a;
+}
+
+.card-badge-warning {
+    background: rgba(245, 170, 45, 0.15);
+    color: #c58a19;
+}
+
+.card-badge-danger {
+    background: rgba(230, 75, 75, 0.12);
+    color: #dc4545;
+}
+
+
+/* =========================================================
+   09. EMPTY STATE
+   وضعیت خالی
+   ========================================================= */
+
+.empty-state {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 25px;
+    border: 1px dashed var(--color-border);
+    border-radius: 20px;
+    background: var(--color-background);
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    border-radius: 20px;
+    background: rgba(32, 190, 180, 0.12);
+    color: var(--color-primary);
+    font-size: 27px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.empty-state p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   10. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .card-content {
+        padding: 18px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .announcement-card {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .announcement-card-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .teacher-card-image-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+
+    .developer-card-image-wrapper {
+        width: 110px;
+        height: 110px;
+    }
+
+}
+
+
+/* =========================================================
+   11. DARK MODE
+   ========================================================= */
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .empty-state {
+    background: var(--color-background);
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .card-image-wrapper,
+[data-theme="dark"] .teacher-card-image-wrapper,
+[data-theme="dark"] .developer-card-image-wrapper {
+    background: var(--color-surface);
+}
+
+
+/* =========================================================
+   END OF CARDS CSS
+   ========================================================= */

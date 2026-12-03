@@ -1,10 +1,380 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مدرسان هنرستان دارالفنون | بن</title>
+
+    <meta name="description"
+          content="آشنایی با مدرسان هنرستان دارالفنون شهر بن و تخصص‌ها و سوابق آموزشی آن‌ها.">
+
+    <meta name="robots" content="index, follow">
+    <!-- TODO (AVSBRA): پس از قطعی‌شدن دامنه، canonical مطلق این صفحه اضافه شود. -->
+
+    <!-- CSS اصلی -->
+    <link rel="stylesheet" href="/statics/css/main.css">
+    <link rel="stylesheet" href="/statics/css/responsive.css">
+
+    <!-- CSS اجزای مشترک -->
+    <link rel="stylesheet" href="/statics/css/components/header.css">
+    <link rel="stylesheet" href="/statics/css/components/footer.css">
+    <link rel="stylesheet" href="/statics/css/components/buttons.css">
+    <link rel="stylesheet" href="/statics/css/components/cards.css">
+
+    <!-- CSS اختصاصی مدرسان -->
+    <link rel="stylesheet" href="/statics/css/pages/teachers.css">
+
+    <!-- SEO: Open Graph / Twitter. TODO (AVSBRA): og:url و og:image پس از قطعی‌شدن دامنه و تصویر رسمی اضافه شوند. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="هنرستان دارالفنون">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="مدرسان هنرستان دارالفنون | بن">
+    <meta property="og:description" content="آشنایی با مدرسان هنرستان دارالفنون شهر بن و تخصص‌ها و سوابق آموزشی آن‌ها.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="مدرسان هنرستان دارالفنون | بن">
+    <meta name="twitter:description" content="آشنایی با مدرسان هنرستان دارالفنون شهر بن و تخصص‌ها و سوابق آموزشی آن‌ها.">
+    <meta name="theme-color" content="#1769AA">
 </head>
-<body>
+
+<body class="teachers-page" data-page="teachers">
+
+    <!-- IMPORTANT: لینک پرش به محتوا برای کاربران صفحه‌کلید و صفحه‌خوان -->
+    <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <!-- BRAND -->
+            <a href="/" class="header-brand"
+               aria-label="صفحه اصلی هنرستان دارالفنون">
+                <!-- PLACEHOLDER:
+                     پس از طراحی لوگوی رسمی،
+                     تصویر لوگو از بک‌اند یا فایل استاتیک دریافت شود.
+                -->
+                <div class="header-brand-logo">
+                    د
+                </div>
+                <div class="header-brand-text">
+                    <span class="header-brand-title">
+                        هنرستان دارالفنون
+                    </span>
+                    <span class="header-brand-subtitle">
+                        دانش، مهارت، آینده
+                    </span>
+                </div>
+            </a>
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="header-nav"
+                 aria-label="منوی اصلی">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="/" class="header-nav-link">
+                            صفحه اصلی
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/about" class="header-nav-link">
+                            درباره ما
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/fields" class="header-nav-link">
+                            رشته‌ها
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/teachers" class="header-nav-link">
+                            مدرسان
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/news" class="header-nav-link">
+                            اخبار
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/announcements" class="header-nav-link">
+                            اطلاعیه‌ها
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+                <a href="/contact"
+                   class="header-contact-btn">
+                    ارتباط با ما
+                </a>
+                <!-- MOBILE MENU BUTTON -->
+                <button
+                    class="header-menu-toggle"
+                    type="button"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="mobile-navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- MOBILE NAVIGATION -->
+        <nav class="mobile-nav"
+             id="mobile-navigation"
+             aria-label="منوی موبایل"
+             aria-hidden="true">
+            <ul class="mobile-nav-list">
+                <li>
+                    <a href="/" class="mobile-nav-link">
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li>
+                    <a href="/about" class="mobile-nav-link">
+                        درباره ما
+                    </a>
+                </li>
+                <li>
+                    <a href="/fields" class="mobile-nav-link">
+                        رشته‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/teachers" class="mobile-nav-link">
+                        مدرسان
+                    </a>
+                </li>
+                <li>
+                    <a href="/news" class="mobile-nav-link">
+                        اخبار
+                    </a>
+                </li>
+                <li>
+                    <a href="/announcements" class="mobile-nav-link">
+                        اطلاعیه‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/contact" class="mobile-nav-contact">
+                        ارتباط با ما
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- ================= HERO ================= -->
+        <section class="teachers-hero">
+
+            <div class="container">
+
+                <div class="teachers-hero-content">
+
+                    <span class="section-badge">
+                        خانواده آموزشی دارالفنون
+                    </span>
+
+                    <h1>
+                        همراهان مسیر
+                        <span>یادگیری و پیشرفت</span>
+                    </h1>
+
+                    <p>
+                        آشنایی با مدرسان و اعضای مجموعه آموزشی
+                        هنرستان دارالفنون.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TEACHERS INTRO ================= -->
+        <section class="teachers-intro section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-badge">
+                        کادر آموزشی
+                    </span>
+
+                    <h2>مدرسان هنرستان</h2>
+
+                    <p>
+                        اطلاعات و تخصص‌های مدرسان در این بخش نمایش داده می‌شود.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TEACHERS LIST ================= -->
+        <section class="teachers-list-section section">
+
+            <div class="container">
+
+                <!--
+                    BACKEND CONNECTION:
+                    اطلاعات مدرسان از API دریافت می‌شود.
+
+                    API: /api/teachers
+
+                    اطلاعات هر مدرس:
+                    - شناسه
+                    - نام و نام خانوادگی
+                    - تصویر
+                    - تخصص
+                    - رشته آموزشی
+                    - سوابق و توضیحات
+                    - وضعیت نمایش
+
+                    اطلاعات توسط ادمین از پنل مدیریت کنترل می‌شوند.
+                    هیچ مدرس فرضی یا اطلاعات تأییدنشده‌ای نمایش داده نشود.
+                -->
+
+                <div class="teachers-grid" id="teachers-container">
+
+                    <!-- API DATA:
+                         کارت مدرسان توسط JavaScript ساخته می‌شود.
+                    -->
+
+                    <div class="teachers-empty-state" id="teachers-empty">
+
+                        <div class="teachers-empty-icon">✦</div>
+
+                        <h3>اطلاعات مدرسان هنوز ثبت نشده است</h3>
+
+                        <p>
+                            پس از ثبت اطلاعات در سامانه،
+                            فهرست مدرسان در این قسمت نمایش داده می‌شود.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TEACHER VOTING ================= -->
+        <section class="teachers-voting section">
+
+            <div class="container">
+
+                <div class="voting-content">
+
+                    <span class="section-badge">
+                        مشارکت هنرجویان
+                    </span>
+
+                    <h2>نظرسنجی مدرسان</h2>
+
+                    <p>
+                        امکان شرکت در نظرسنجی مدرسان از طریق
+                        سامانه و پس از فعال‌سازی این قابلیت فراهم می‌شود.
+                    </p>
+
+                    <!--
+                        BACKEND CONNECTION:
+                        این بخش در آینده به سیستم نظرسنجی متصل می‌شود.
+                        ثبت رأی، محدودیت رأی تکراری و نمایش نتایج
+                        باید توسط بک‌اند مدیریت شود.
+                    -->
+
+                    <span class="voting-status">
+                        نظرسنجی در حال آماده‌سازی است.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+                <h2 class="footer-brand-title">هنرستان دارالفنون</h2>
+                <p class="footer-description">دانش، مهارت، آینده</p>
+                <p class="footer-description">وب‌سایت رسمی هنرستان دارالفنون شهر بن.</p>
+            </div>
+
+            <!-- FOOTER LINKS -->
+            <div class="footer-links">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="/">صفحه اصلی</a></li>
+                    <li><a href="/about">درباره ما</a></li>
+                    <li><a href="/fields">رشته‌ها</a></li>
+                    <li><a href="/teachers">مدرسان</a></li>
+                    <li><a href="/news">اخبار</a></li>
+                    <li><a href="/announcements">اطلاعیه‌ها</a></li>
+                    <li><a href="/contact">ارتباط با ما</a></li>
+                    <li><a href="/developers">توسعه‌دهندگان سایت</a></li>
+                </ul>
+            </div>
+
+            <!-- FOOTER CONTACT -->
+            <div class="footer-contact">
+                <h3>ارتباط با ما</h3>
+
+                <!-- EDIT HERE:
+                     نشانی و شماره تماس رسمی هنرستان (تأییدشده).
+                     در صورت تغییر، این مقدار را در همه صفحات (ابتدا
+                     contact.html و این فوتر) هماهنگ تغییر دهید.
+                -->
+                <address class="footer-address">
+                    شهرکرد، شهرستان بن، بلوار کشاورز، جنب خانه معلم بن
+                </address>
+
+                <p>
+                    <a class="footer-phone" href="tel:03833723750" dir="ltr">03833723750</a>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>تمامی حقوق این وب‌سایت متعلق به هنرستان دارالفنون است.</p>
+                <p>© <span id="current-year" data-current-year>2026</span> هنرستان دارالفنون</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button type="button" id="back-to-top" class="back-to-top"
+            aria-label="بازگشت به بالای صفحه">↑</button>
+
+
+
+
+
+    <!-- JavaScript اصلی -->
+
+    <!-- DO NOT REMOVE: اسکریپت اصلی؛ هدر، فوتر و منطق صفحه را راه‌اندازی می‌کند. -->
+    <script type="module" src="/statics/js/main.js"></script>
 
 </body>
 </html>

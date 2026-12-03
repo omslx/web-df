@@ -1,0 +1,1351 @@
+/* =========================================================
+   DAROLFONUN SCHOOL WEBSITE
+   MAIN CSS
+   Version: 1.1
+   Design: Modern & Dynamic (Design No. 4)
+   Font: Estedad
+   Direction: RTL
+   ========================================================= */
+
+
+/* =========================================================
+   01. FONT
+   فونت اصلی سایت
+   مسیر واقعی:
+   repository/statics/fonts/estedad-arabic-wght-normal.woff2
+   ========================================================= */
+
+@font-face {
+    font-family: "Estedad";
+    src: url("../fonts/estedad-arabic-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* =========================================================
+   02. ROOT VARIABLES
+   تنظیمات مرکزی طراحی سایت
+   ========================================================= */
+
+:root {
+
+    /* رنگ‌های اصلی */
+    --color-primary: #1769AA;
+    --color-primary-dark: #10558E;
+    --color-primary-light: #EAF4FC;
+
+    --color-secondary: #16B8B0;
+    --color-secondary-dark: #109B94;
+    --color-secondary-light: #E6F8F7;
+
+    --color-accent: #FFB84D;
+    --color-accent-light: #FFF4DF;
+
+    /* رنگ پس‌زمینه */
+    --color-background: #F7FAFD;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F1F6FA;
+
+    /* رنگ نوشته‌ها */
+    --color-text: #183044;
+    --color-text-secondary: #637789;
+    --color-text-muted: #91A0AD;
+    --color-text-light: #FFFFFF;
+
+    /* رنگ وضعیت‌ها */
+    --color-success: #20A66A;
+    --color-success-light: #E8F7EF;
+
+    --color-warning: #E9A23B;
+    --color-warning-light: #FFF5E5;
+
+    --color-danger: #DC5353;
+    --color-danger-light: #FDECEC;
+
+    --color-info: #3289D6;
+    --color-info-light: #EAF4FD;
+
+    /* حاشیه‌ها */
+    --color-border: #E3EAF0;
+    --color-border-dark: #CCD8E2;
+
+    /* فونت */
+    --font-family: "Estedad", "Vazirmatn", Tahoma, sans-serif;
+
+    /* اندازه فونت */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+
+    /* وزن فونت */
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    /* گردی گوشه‌ها */
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-2xl: 36px;
+    --radius-full: 999px;
+
+    /* سایه‌ها */
+    --shadow-xs: 0 2px 6px rgba(20, 50, 80, 0.04);
+    --shadow-sm: 0 4px 12px rgba(20, 50, 80, 0.06);
+    --shadow-md: 0 8px 24px rgba(20, 50, 80, 0.08);
+    --shadow-lg: 0 16px 40px rgba(20, 50, 80, 0.12);
+    --shadow-xl: 0 24px 60px rgba(20, 50, 80, 0.15);
+
+    /* اندازه‌های اصلی */
+    --container-width: 1200px;
+    --header-height: 82px;
+    --section-spacing: 88px;
+
+    /* انیمیشن */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s ease;
+
+    /* لایه‌بندی */
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-modal: 500;
+    --z-toast: 600;
+}
+
+
+/* =========================================================
+   03. DARK MODE
+   متغیرهای حالت تاریک
+   ========================================================= */
+
+[data-theme="dark"] {
+
+    --color-background: #101C28;
+    --color-surface: #182736;
+    --color-surface-soft: #203344;
+
+    --color-text: #F1F6FA;
+    --color-text-secondary: #B2C1CE;
+    --color-text-muted: #8295A5;
+
+    --color-border: #304454;
+    --color-border-dark: #41586B;
+
+    --color-primary-light: #1D3D59;
+    --color-secondary-light: #173F40;
+
+    --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.15);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================================
+   04. RESET
+   حذف استایل‌های پیش‌فرض مرورگر
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    direction: rtl;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.8;
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    direction: rtl;
+    text-align: right;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+input,
+textarea,
+select {
+    outline: none;
+}
+
+::selection {
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+}
+
+
+/* =========================================================
+   05. TYPOGRAPHY
+   تیترها و متن‌ها
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: var(--font-size-5xl);
+}
+
+h2 {
+    font-size: var(--font-size-3xl);
+}
+
+h3 {
+    font-size: var(--font-size-2xl);
+}
+
+h4 {
+    font-size: var(--font-size-xl);
+}
+
+h5 {
+    font-size: var(--font-size-lg);
+}
+
+h6 {
+    font-size: var(--font-size-md);
+}
+
+p {
+    color: var(--color-text-secondary);
+    line-height: 2;
+}
+
+small {
+    font-size: var(--font-size-xs);
+}
+
+strong,
+b {
+    font-weight: var(--font-weight-bold);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-secondary {
+    color: var(--color-secondary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+
+/* =========================================================
+   06. CONTAINER
+   عرض استاندارد صفحات
+   ========================================================= */
+
+.container {
+    width: min(
+        var(--container-width),
+        calc(100% - 40px)
+    );
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.container-fluid {
+    width: 100%;
+    padding-right: 24px;
+    padding-left: 24px;
+}
+
+
+/* =========================================================
+   07. SECTIONS
+   بخش‌بندی صفحات
+   ========================================================= */
+
+.section {
+    padding-top: var(--section-spacing);
+    padding-bottom: var(--section-spacing);
+}
+
+.section-sm {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.section-header {
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    margin-bottom: 12px;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-extrabold);
+}
+
+.section-description {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+}
+
+.section-center {
+    text-align: center;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+
+/* =========================================================
+   08. BUTTONS
+   دکمه‌های عمومی
+   ========================================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 46px;
+    padding: 10px 24px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+
+    text-align: center;
+
+    transition:
+        color var(--transition-normal),
+        background-color var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    color: #FFFFFF;
+    background-color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary-dark);
+}
+
+.btn-outline {
+    color: var(--color-primary);
+    background-color: transparent;
+    border-color: var(--color-primary);
+}
+
+.btn-outline:hover {
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+}
+
+.btn-white {
+    color: var(--color-primary);
+    background-color: #FFFFFF;
+}
+
+.btn-white:hover {
+    background-color: var(--color-primary-light);
+}
+
+.btn-ghost {
+    color: var(--color-text-secondary);
+    background-color: transparent;
+}
+
+.btn-ghost:hover {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 6px 16px;
+    font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+    min-height: 54px;
+    padding: 14px 32px;
+    font-size: var(--font-size-md);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   09. CARDS
+   کارت‌های عمومی سایت
+   ========================================================= */
+
+.card {
+    position: relative;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-xs);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-light);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-title {
+    margin-bottom: 10px;
+    font-size: var(--font-size-xl);
+}
+
+.card-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   10. FORMS
+   فرم‌های سایت
+   ========================================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.form-label {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.form-control {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+.form-control::placeholder {
+    color: var(--color-text-muted);
+}
+
+textarea.form-control {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-error {
+    color: var(--color-danger);
+    font-size: var(--font-size-xs);
+}
+
+.form-hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+
+/* =========================================================
+   11. BADGES
+   برچسب‌های وضعیت
+   ========================================================= */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 12px;
+
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.badge-primary {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.badge-secondary {
+    color: var(--color-secondary-dark);
+    background-color: var(--color-secondary-light);
+}
+
+.badge-success {
+    color: var(--color-success);
+    background-color: var(--color-success-light);
+}
+
+.badge-warning {
+    color: var(--color-warning);
+    background-color: var(--color-warning-light);
+}
+
+.badge-danger {
+    color: var(--color-danger);
+    background-color: var(--color-danger-light);
+}
+
+
+/* =========================================================
+   12. GRID SYSTEM
+   سیستم چیدمان کارت‌ها
+   ========================================================= */
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-auto {
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+}
+
+
+/* =========================================================
+   13. FLEX UTILITIES
+   ابزارهای چیدمان
+   ========================================================= */
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-1 {
+    gap: 8px;
+}
+
+.gap-2 {
+    gap: 16px;
+}
+
+.gap-3 {
+    gap: 24px;
+}
+
+.gap-4 {
+    gap: 32px;
+}
+
+
+/* =========================================================
+   14. SPACING UTILITIES
+   فاصله‌گذاری
+   ========================================================= */
+
+.mt-1 {
+    margin-top: 8px;
+}
+
+.mt-2 {
+    margin-top: 16px;
+}
+
+.mt-3 {
+    margin-top: 24px;
+}
+
+.mt-4 {
+    margin-top: 32px;
+}
+
+.mb-1 {
+    margin-bottom: 8px;
+}
+
+.mb-2 {
+    margin-bottom: 16px;
+}
+
+.mb-3 {
+    margin-bottom: 24px;
+}
+
+.mb-4 {
+    margin-bottom: 32px;
+}
+
+.p-1 {
+    padding: 8px;
+}
+
+.p-2 {
+    padding: 16px;
+}
+
+.p-3 {
+    padding: 24px;
+}
+
+.p-4 {
+    padding: 32px;
+}
+
+
+/* =========================================================
+   15. TEXT UTILITIES
+   ابزارهای متن
+   ========================================================= */
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-small {
+    font-size: var(--font-size-sm);
+}
+
+.text-large {
+    font-size: var(--font-size-lg);
+}
+
+.font-medium {
+    font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+
+/* =========================================================
+   16. BACKGROUND UTILITIES
+   رنگ پس‌زمینه
+   ========================================================= */
+
+.bg-primary {
+    background-color: var(--color-primary);
+}
+
+.bg-secondary {
+    background-color: var(--color-secondary);
+}
+
+.bg-primary-light {
+    background-color: var(--color-primary-light);
+}
+
+.bg-secondary-light {
+    background-color: var(--color-secondary-light);
+}
+
+.bg-white {
+    background-color: #FFFFFF;
+}
+
+.bg-soft {
+    background-color: var(--color-surface-soft);
+}
+
+
+/* =========================================================
+   17. BORDERS & SHADOWS
+   حاشیه و سایه
+   ========================================================= */
+
+.border {
+    border: 1px solid var(--color-border);
+}
+
+.border-none {
+    border: none;
+}
+
+.rounded-sm {
+    border-radius: var(--radius-sm);
+}
+
+.rounded-md {
+    border-radius: var(--radius-md);
+}
+
+.rounded-lg {
+    border-radius: var(--radius-lg);
+}
+
+.rounded-xl {
+    border-radius: var(--radius-xl);
+}
+
+.rounded-full {
+    border-radius: var(--radius-full);
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* =========================================================
+   18. VISIBILITY
+   نمایش و عدم نمایش عناصر
+   ========================================================= */
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    visibility: visible;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   19. LOADING SKELETON
+   حالت بارگذاری اطلاعات API
+   ========================================================= */
+
+.skeleton {
+    position: relative;
+
+    background-color: var(--color-surface-soft);
+
+    border-radius: var(--radius-sm);
+
+    overflow: hidden;
+}
+
+.skeleton::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.5),
+            transparent
+        );
+
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+
+    100% {
+        right: 100%;
+    }
+
+}
+
+.skeleton-text {
+    height: 14px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 65%;
+    margin-bottom: 16px;
+}
+
+.skeleton-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+
+/* =========================================================
+   20. EMPTY STATE
+   نمایش در صورت نبود اطلاعات
+   ========================================================= */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+
+    padding: 32px;
+
+    text-align: center;
+
+    background-color: var(--color-surface);
+
+    border: 1px dashed var(--color-border-dark);
+    border-radius: var(--radius-lg);
+}
+
+.empty-state-title {
+    margin-bottom: 8px;
+    font-size: var(--font-size-xl);
+}
+
+.empty-state-description {
+    max-width: 420px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+
+/* =========================================================
+   21. ALERTS
+   پیام‌های اطلاع‌رسانی
+   ========================================================= */
+
+.alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+}
+
+.alert-success {
+    color: var(--color-success);
+    background-color: var(--color-success-light);
+}
+
+.alert-warning {
+    color: var(--color-warning);
+    background-color: var(--color-warning-light);
+}
+
+.alert-danger {
+    color: var(--color-danger);
+    background-color: var(--color-danger-light);
+}
+
+.alert-info {
+    color: var(--color-info);
+    background-color: var(--color-info-light);
+}
+
+
+/* =========================================================
+   22. DIVIDER
+   جداکننده
+   ========================================================= */
+
+.divider {
+    width: 100%;
+    height: 1px;
+
+    background-color: var(--color-border);
+
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   23. SCROLLBAR
+   نوار اسکرول
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #B8C8D5;
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary);
+}
+
+
+/* =========================================================
+   24. BACK TO TOP
+   دکمه بازگشت به بالای صفحه
+   ========================================================= */
+
+.back-to-top {
+    position: fixed;
+
+    bottom: 24px;
+    left: 24px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+
+    border-radius: var(--radius-full);
+
+    box-shadow: var(--shadow-md);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    transition: all var(--transition-normal);
+
+    z-index: 90;
+}
+
+.back-to-top.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--color-secondary);
+}
+
+
+/* =========================================================
+   25. ACCESSIBILITY
+   دسترسی‌پذیری
+   ========================================================= */
+
+:focus-visible {
+    outline: 3px solid rgba(22, 184, 176, 0.5);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+
+    top: -100px;
+    right: 16px;
+
+    padding: 12px 20px;
+
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+
+    border-radius: var(--radius-sm);
+
+    z-index: 9999;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+
+/* =========================================================
+   26. ANIMATIONS
+   انیمیشن‌های عمومی
+   ========================================================= */
+
+@keyframes fade-in {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes slide-up {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.animate-fade {
+    animation: fade-in 0.5s ease both;
+}
+
+.animate-slide-up {
+    animation: slide-up 0.5s ease both;
+}
+
+
+/* =========================================================
+   27. REDUCED MOTION
+   رعایت تنظیمات حرکتی کاربران
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   28. PRINT
+   تنظیمات چاپ
+   ========================================================= */
+
+@media print {
+
+    body {
+        color: #000000;
+        background-color: #FFFFFF;
+    }
+
+    .no-print,
+    .back-to-top {
+        display: none !important;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+}
+
+
+/* =========================================================
+   99. ACCESSIBILITY & SHARED STATES
+   (اضافه‌شده در بازبینی فرانت‌اند)
+   ========================================================= */
+
+/* لینک پرش به محتوا: فقط با فوکوس صفحه‌کلید دیده می‌شود */
+.skip-link {
+    position: absolute;
+    inset-inline-start: 12px;
+    top: -60px;
+    z-index: calc(var(--z-toast) + 1);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-dark);
+    color: var(--color-text-light);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* فوکوس قابل‌مشاهده برای همه‌ی عناصر تعاملی */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-secondary-dark);
+    outline-offset: 2px;
+}
+
+/* کارت‌های وضعیت (loading / empty / error) ساخته‌شده توسط list-view.js */
+.loading-state,
+.error-state {
+    padding: var(--space-8, 40px) 20px;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.error-state {
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-lg);
+    background: var(--color-danger-light);
+}
+
+.error-state h3 {
+    margin-bottom: 8px;
+}
+
+.error-state .btn {
+    margin-top: 16px;
+}
+
+/* جلوگیری از سرریز افقی ناشی از متن‌های طولانی */
+body {
+    overflow-wrap: anywhere;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* احترام به تنظیم «کاهش حرکت» سیستم‌عامل */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* breadcrumb: اندازه‌ی مناسب برای لمس در موبایل */
+.breadcrumb a {
+    display: inline-block;
+    padding: 8px 4px;
+    min-height: 32px;
+}

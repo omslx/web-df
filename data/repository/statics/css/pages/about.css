@@ -1,0 +1,322 @@
+/* =====================================================
+   ABOUT PAGE
+   صفحه درباره هنرستان دارالفنون
+===================================================== */
+
+
+/* ================= HERO ================= */
+
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+}
+
+.about-hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(32, 180, 190, 0.10);
+    top: -150px;
+    left: -100px;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-hero-content h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.7;
+    color: #173b57;
+    margin: 20px 0;
+    font-weight: 900;
+}
+
+.about-hero-content h1 span {
+    color: #13aeb3;
+}
+
+.about-hero-content p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #647789;
+    font-size: 17px;
+    line-height: 2.2;
+}
+
+
+/* ================= INTRODUCTION ================= */
+
+.about-introduction {
+    background: #ffffff;
+}
+
+.about-introduction-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    margin-top: 55px;
+}
+
+.about-text h3 {
+    font-size: 27px;
+    color: #173b57;
+    margin-bottom: 22px;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 2.3;
+    color: #647789;
+    margin-bottom: 18px;
+}
+
+.about-image {
+    width: 100%;
+    min-height: 330px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #edf7fa;
+}
+
+/* BACKEND CONNECTION:
+   در آینده تصویر واقعی هنرستان از API دریافت می‌شود.
+   این بخش محل نمایش تصویر دریافتی است.
+*/
+
+.image-placeholder {
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #e1f4f7, #f1faff);
+}
+
+.placeholder-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    background: #16afb5;
+    color: white;
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.image-placeholder strong {
+    color: #173b57;
+    font-size: 19px;
+}
+
+.image-placeholder p {
+    color: #8193a2;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 2;
+}
+
+
+/* ================= GOALS ================= */
+
+.about-goals {
+    background: #f5fafc;
+}
+
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 50px;
+}
+
+.goal-card {
+    background: #ffffff;
+    padding: 30px 24px;
+    border-radius: 22px;
+    border: 1px solid #e8f0f3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(25, 75, 100, 0.09);
+}
+
+.goal-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e4f8f7;
+    color: #0ca6a9;
+    border-radius: 17px;
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 23px;
+}
+
+.goal-card h3 {
+    font-size: 19px;
+    color: #173b57;
+    margin-bottom: 15px;
+}
+
+.goal-card p {
+    color: #738494;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+
+/* ================= VISION ================= */
+
+.about-vision {
+    position: relative;
+    overflow: hidden;
+    background: #173b57;
+    padding: 90px 0;
+}
+
+.about-vision::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(31, 191, 190, 0.12);
+    top: -150px;
+    right: -100px;
+}
+
+.vision-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.vision-content .section-badge {
+    background: rgba(255, 255, 255, 0.12);
+    color: #75e2df;
+}
+
+.vision-content h2 {
+    color: #ffffff;
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 25px 0;
+    line-height: 1.8;
+}
+
+.vision-content p {
+    color: #d0e0e9;
+    font-size: 16px;
+    line-height: 2.3;
+    margin-bottom: 30px;
+}
+
+
+/* ================= CTA ================= */
+
+.about-cta {
+    background: #eaf8fa;
+}
+
+.cta-content {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.cta-content h2 {
+    color: #173b57;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.cta-content p {
+    color: #718494;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .goals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-introduction-content {
+        gap: 35px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .about-hero {
+        padding: 70px 20px;
+    }
+
+    .about-introduction-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-image,
+    .image-placeholder {
+        min-height: 260px;
+    }
+
+    .about-text h3 {
+        font-size: 23px;
+    }
+
+    .about-text p {
+        font-size: 15px;
+    }
+
+    .about-vision {
+        padding: 70px 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-card {
+        padding: 25px;
+    }
+
+    .about-hero-content p {
+        font-size: 15px;
+    }
+
+}
