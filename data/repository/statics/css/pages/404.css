@@ -1,0 +1,151 @@
+/* =====================================================
+   404 ERROR PAGE
+   صفحه خطای پیدا نشدن صفحه
+===================================================== */
+
+
+/* ================= MAIN CONTAINER ================= */
+
+.error-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    text-align: center;
+}
+
+.error-content {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* ================= ERROR NUMBER ================= */
+
+.error-code {
+    margin-bottom: 10px;
+    color: #13aeb3;
+    font-size: clamp(100px, 20vw, 180px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 8px;
+    text-shadow: 5px 8px 0 rgba(19, 174, 179, 0.10);
+}
+
+
+/* ================= ERROR TITLE ================= */
+
+.error-content h1 {
+    margin: 25px 0 15px;
+    color: #173b57;
+    font-size: clamp(25px, 5vw, 36px);
+    font-weight: 900;
+}
+
+.error-content p {
+    max-width: 480px;
+    margin: 0 auto 30px;
+    color: #738494;
+    font-size: 15px;
+    line-height: 2.3;
+}
+
+
+/* ================= ERROR ICON ================= */
+
+.error-icon {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    border-radius: 28px;
+    background: #e0f6f5;
+    color: #13aeb3;
+    font-size: 42px;
+}
+
+
+/* ================= ACTION BUTTONS ================= */
+
+.error-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.error-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.error-home-button {
+    background: #13aeb3;
+    color: #ffffff;
+}
+
+.error-home-button:hover {
+    background: #0c9298;
+    transform: translateY(-3px);
+}
+
+.error-back-button {
+    background: #ffffff;
+    color: #173b57;
+    border: 1px solid #dce8ed;
+}
+
+.error-back-button:hover {
+    background: #edf7fa;
+    transform: translateY(-3px);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+
+    .error-page {
+        min-height: 80vh;
+        padding: 45px 20px;
+    }
+
+    .error-code {
+        letter-spacing: 3px;
+    }
+
+    .error-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 35px;
+    }
+
+    .error-content p {
+        font-size: 14px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .error-actions a {
+        width: 100%;
+        max-width: 280px;
+    }
+
+}

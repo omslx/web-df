@@ -1,0 +1,331 @@
+/* =========================================================
+   DAROLFONUN SCHOOL
+   COMPONENT: FORMS
+   فرم‌ها و ورودی‌های سایت
+   ========================================================= */
+
+
+/* =========================================================
+   01. FORM GROUP
+   گروه ورودی
+   ========================================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.form-label {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.form-required {
+    color: #dc4545;
+    margin-right: 3px;
+}
+
+
+/* =========================================================
+   02. INPUT FIELDS
+   ورودی‌های متنی
+   ========================================================= */
+
+.form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 11px;
+    outline: none;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(32, 190, 180, 0.12);
+}
+
+
+/* =========================================================
+   03. TEXTAREA
+   کادر متن چندخطی
+   ========================================================= */
+
+textarea.form-control {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   04. SELECT
+   فهرست انتخاب
+   ========================================================= */
+
+select.form-control {
+    cursor: pointer;
+}
+
+select.form-control option {
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+
+/* =========================================================
+   05. CHECKBOX AND RADIO
+   چک‌باکس و دکمه انتخابی
+   ========================================================= */
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+    cursor: pointer;
+}
+
+.form-check input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.form-check label {
+    color: var(--color-text);
+    font-size: 13px;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   06. FORM HELPERS
+   راهنمای ورودی
+   ========================================================= */
+
+.form-hint {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.form-error {
+    color: #dc4545;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.form-success {
+    color: #22a66a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   07. INPUT STATES
+   وضعیت‌های ورودی
+   ========================================================= */
+
+.form-control.is-invalid {
+    border-color: #dc4545;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 69, 69, 0.12);
+}
+
+.form-control.is-valid {
+    border-color: #22a66a;
+}
+
+.form-control:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   08. SEARCH FORM
+   فرم جست‌وجو
+   ========================================================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.search-form .form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   09. CONTACT FORM
+   فرم ارتباط با هنرستان
+   ========================================================= */
+
+.contact-form {
+    width: 100%;
+    max-width: 750px;
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-background);
+}
+
+.contact-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 18px;
+}
+
+.contact-form-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   10. VOTE FORM
+   فرم رأی‌گیری
+   ========================================================= */
+
+.vote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.vote-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-background);
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.vote-option:hover {
+    border-color: var(--color-primary);
+}
+
+.vote-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+}
+
+.vote-option label {
+    flex: 1;
+    color: var(--color-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   11. FILE INPUT
+   انتخاب فایل
+   ========================================================= */
+
+.form-file {
+    width: 100%;
+    padding: 15px;
+    border: 1px dashed var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.form-file::file-selector-button {
+    padding: 9px 15px;
+    margin-left: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   12. FORM RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .contact-form {
+        padding: 20px 16px;
+    }
+
+    .contact-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-full {
+        grid-column: auto;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   13. DARK MODE
+   ========================================================= */
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .contact-form,
+[data-theme="dark"] .vote-option {
+    background: var(--color-background);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+[data-theme="dark"] .form-file {
+    background: var(--color-surface);
+}
+
+
+/* =========================================================
+   END OF FORMS CSS
+   ========================================================= */

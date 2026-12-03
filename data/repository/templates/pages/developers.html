@@ -1,10 +1,480 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تیم توسعه‌دهندگان | هنرستان دارالفنون</title>
+
+    <meta name="description"
+          content="آشنایی با اعضای تیم طراحی و توسعه وب‌سایت هنرستان دارالفنون.">
+
+    <meta name="robots" content="index, follow">
+
+
+    <!-- CSS اصلی -->
+    <link rel="stylesheet" href="/statics/css/main.css">
+    <link rel="stylesheet" href="/statics/css/responsive.css">
+
+    <!-- CSS اجزای مشترک -->
+    <link rel="stylesheet" href="/statics/css/components/header.css">
+    <link rel="stylesheet" href="/statics/css/components/footer.css">
+
+    <!-- CSS اختصاصی صفحه توسعه‌دهندگان -->
+    <link rel="stylesheet" href="/statics/css/pages/developers.css">
+
+    <link rel="stylesheet" href="/statics/css/components/buttons.css">
+    <link rel="stylesheet" href="/statics/css/components/cards.css">
+
+    <!-- SEO: Open Graph / Twitter. TODO (AVSBRA): og:url و og:image پس از قطعی‌شدن دامنه و تصویر رسمی اضافه شوند. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="هنرستان دارالفنون">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="تیم توسعه‌دهندگان | هنرستان دارالفنون">
+    <meta property="og:description" content="آشنایی با اعضای تیم طراحی و توسعه وب‌سایت هنرستان دارالفنون.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="تیم توسعه‌دهندگان | هنرستان دارالفنون">
+    <meta name="twitter:description" content="آشنایی با اعضای تیم طراحی و توسعه وب‌سایت هنرستان دارالفنون.">
+    <meta name="theme-color" content="#1769AA">
 </head>
-<body>
+
+<body data-page="developers">
+
+    <!-- IMPORTANT: لینک پرش به محتوا برای کاربران صفحه‌کلید و صفحه‌خوان -->
+    <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <!-- BRAND -->
+            <a href="/" class="header-brand"
+               aria-label="صفحه اصلی هنرستان دارالفنون">
+                <!-- PLACEHOLDER:
+                     پس از طراحی لوگوی رسمی،
+                     تصویر لوگو از بک‌اند یا فایل استاتیک دریافت شود.
+                -->
+                <div class="header-brand-logo">
+                    د
+                </div>
+                <div class="header-brand-text">
+                    <span class="header-brand-title">
+                        هنرستان دارالفنون
+                    </span>
+                    <span class="header-brand-subtitle">
+                        دانش، مهارت، آینده
+                    </span>
+                </div>
+            </a>
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="header-nav"
+                 aria-label="منوی اصلی">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="/" class="header-nav-link">
+                            صفحه اصلی
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/about" class="header-nav-link">
+                            درباره ما
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/fields" class="header-nav-link">
+                            رشته‌ها
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/teachers" class="header-nav-link">
+                            مدرسان
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/news" class="header-nav-link">
+                            اخبار
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/announcements" class="header-nav-link">
+                            اطلاعیه‌ها
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+                <a href="/contact"
+                   class="header-contact-btn">
+                    ارتباط با ما
+                </a>
+                <!-- MOBILE MENU BUTTON -->
+                <button
+                    class="header-menu-toggle"
+                    type="button"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="mobile-navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- MOBILE NAVIGATION -->
+        <nav class="mobile-nav"
+             id="mobile-navigation"
+             aria-label="منوی موبایل"
+             aria-hidden="true">
+            <ul class="mobile-nav-list">
+                <li>
+                    <a href="/" class="mobile-nav-link">
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li>
+                    <a href="/about" class="mobile-nav-link">
+                        درباره ما
+                    </a>
+                </li>
+                <li>
+                    <a href="/fields" class="mobile-nav-link">
+                        رشته‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/teachers" class="mobile-nav-link">
+                        مدرسان
+                    </a>
+                </li>
+                <li>
+                    <a href="/news" class="mobile-nav-link">
+                        اخبار
+                    </a>
+                </li>
+                <li>
+                    <a href="/announcements" class="mobile-nav-link">
+                        اطلاعیه‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/contact" class="mobile-nav-contact">
+                        ارتباط با ما
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+
+        <section class="developers-hero">
+
+            <div class="developers-hero-content">
+
+                <h1>
+                    تیم
+                    <span>توسعه‌دهندگان</span>
+                </h1>
+
+                <p>
+                    آشنایی با افرادی که در طراحی، توسعه،
+                    راه‌اندازی و بهینه‌سازی وب‌سایت هنرستان
+                    دارالفنون فعالیت می‌کنند.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TEAM SECTION ================= -->
+
+        <section class="developers-section section-padding">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>اعضای تیم ما</h2>
+
+                    <p>
+                        سه عضو، سه مسئولیت تخصصی، یک پروژه مشترک
+                    </p>
+
+                </div>
+
+
+                <div class="developers-grid">
+
+
+                    <!-- ================= DEVELOPER 1 ================= -->
+
+                    <article class="developer-card">
+
+                        <div class="developer-image">
+
+                            <!-- EDIT HERE:
+                                 لوگوی شخصی VEXOR (فایل ارائه‌شده توسط خود توسعه‌دهنده).
+                                 مسیر: statics/images/developers/vexor.jpg
+                            -->
+
+                            <img
+                                src="/statics/images/developers/vexor.jpg"
+                                alt="لوگوی شخصی VEXOR (جواد بهارلو)"
+                                width="400" height="400"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+
+                        <div class="developer-info">
+
+                            <h3>جواد بهارلو</h3>
+
+                            <span class="developer-username">
+                                VEXOR
+                            </span>
+
+                            <span class="developer-role">
+                                Frontend Developer
+                            </span>
+
+                            <p class="developer-description">
+                                مسئول طراحی و توسعه رابط کاربری،
+                                پیاده‌سازی صفحات و تجربه کاربری
+                                وب‌سایت هنرستان دارالفنون.
+                            </p>
+
+
+                            <div class="developer-links">
+
+                                <!-- وب‌سایت شخصی VEXOR -->
+
+                                <a
+                                    href="https://vexor-dev7.github.io"
+                                    class="developer-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    وب‌سایت شخصی VEXOR
+                                </a>
+
+                                <!-- TODO:
+                                     لینک GitHub پس از دریافت اضافه شود.
+                                -->
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ================= DEVELOPER 2 ================= -->
+
+                    <article class="developer-card">
+
+                        <div class="developer-image">
+
+                            <!-- PLACEHOLDER:
+                                 تصویر حسین بهارلو بعداً اضافه شود.
+                            -->
+
+                            <div class="developer-image-placeholder" aria-hidden="true">
+                                ح.ب
+                            </div>
+
+                        </div>
+
+
+                        <div class="developer-info">
+
+                            <h3>حسین بهارلو</h3>
+
+                            <!-- IMPORTANT: نام کاری حسین بهارلو در DEVELOPMENT_RULES.md «AVSBRA» است ولی در دستور کار «AVSPRA» نوشته شده.
+                                 تیم باید یکی را تأیید کند؛ فقط همین‌جا (و FOOTER-free) تغییر دهید. -->
+                            <span class="developer-username">
+                                AVSBRA
+                            </span>
+
+                            <span class="developer-role">
+                                SEO، استقرار، دامنه و هاستینگ
+                            </span>
+
+                            <p class="developer-description">
+                                مسئول سئو، استقرار، دامنه، هاست
+                                و راه‌اندازی وب‌سایت.
+                            </p>
+
+
+                            <div class="developer-links">
+
+                                <!-- TODO (AVSBRA / حسین بهارلو): وب‌سایت یا GitHub تأییدشده‌ای ارائه نشده است؛ لینک ساختگی اضافه نکنید. -->
+                                <span class="developer-link-placeholder">
+                                    وب‌سایت شخصی ثبت نشده است
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ================= DEVELOPER 3 ================= -->
+
+                    <article class="developer-card">
+
+                        <div class="developer-image">
+
+                            <!-- PLACEHOLDER:
+                                 تصویر محمدامین احمدی بعداً اضافه شود.
+                            -->
+
+                            <div class="developer-image-placeholder" aria-hidden="true">
+                                م.ا
+                            </div>
+
+                        </div>
+
+
+                        <div class="developer-info">
+
+                            <h3>محمد امین احمدی</h3>
+
+                            <span class="developer-username">
+                                MSLX
+                            </span>
+
+                            <span class="developer-role">
+                                Backend Developer
+                            </span>
+
+                            <p class="developer-description">
+                                مسئول طراحی و توسعه بخش سرور،
+                                پایگاه داده، API و ارتباط
+                                میان فرانت‌اند و بک‌اند.
+                            </p>
+
+
+                            <div class="developer-links">
+
+                                <a
+                                    href="https://omslx.github.io"
+                                    class="developer-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    وب‌سایت شخصی MSLX
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+                <!-- ================= TEAM INTRO ================= -->
+
+                <div class="developers-intro">
+
+                    <h2>درباره تیم توسعه</h2>
+
+                    <p>
+                        وب‌سایت هنرستان دارالفنون با همکاری
+                        سه عضو در حوزه‌های فرانت‌اند،
+                        بک‌اند و سئو و راه‌اندازی توسعه داده می‌شود.
+                        هدف این تیم، ایجاد بستری کاربردی،
+                        سریع و قابل توسعه برای معرفی هنرستان
+                        و ارائه خدمات و اطلاعات آموزشی است.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+                <h2 class="footer-brand-title">هنرستان دارالفنون</h2>
+                <p class="footer-description">دانش، مهارت، آینده</p>
+                <p class="footer-description">وب‌سایت رسمی هنرستان دارالفنون شهر بن.</p>
+            </div>
+
+            <!-- FOOTER LINKS -->
+            <div class="footer-links">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="/">صفحه اصلی</a></li>
+                    <li><a href="/about">درباره ما</a></li>
+                    <li><a href="/fields">رشته‌ها</a></li>
+                    <li><a href="/teachers">مدرسان</a></li>
+                    <li><a href="/news">اخبار</a></li>
+                    <li><a href="/announcements">اطلاعیه‌ها</a></li>
+                    <li><a href="/contact">ارتباط با ما</a></li>
+                    <li><a href="/developers">توسعه‌دهندگان سایت</a></li>
+                </ul>
+            </div>
+
+            <!-- FOOTER CONTACT -->
+            <div class="footer-contact">
+                <h3>ارتباط با ما</h3>
+
+                <!-- EDIT HERE:
+                     نشانی و شماره تماس رسمی هنرستان (تأییدشده).
+                     در صورت تغییر، این مقدار را در همه صفحات (ابتدا
+                     contact.html و این فوتر) هماهنگ تغییر دهید.
+                -->
+                <address class="footer-address">
+                    شهرکرد، شهرستان بن، بلوار کشاورز، جنب خانه معلم بن
+                </address>
+
+                <p>
+                    <a class="footer-phone" href="tel:03833723750" dir="ltr">03833723750</a>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>تمامی حقوق این وب‌سایت متعلق به هنرستان دارالفنون است.</p>
+                <p>© <span id="current-year" data-current-year>2026</span> هنرستان دارالفنون</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button type="button" id="back-to-top" class="back-to-top"
+            aria-label="بازگشت به بالای صفحه">↑</button>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <!-- DO NOT REMOVE: اسکریپت اصلی؛ هدر، فوتر و منطق صفحه را راه‌اندازی می‌کند. -->
+    <script type="module" src="/statics/js/main.js"></script>
 
 </body>
+
 </html>

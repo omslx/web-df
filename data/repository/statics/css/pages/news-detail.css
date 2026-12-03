@@ -1,0 +1,237 @@
+/* =====================================================
+   NEWS DETAIL PAGE
+   صفحه جزئیات خبر هنرستان دارالفنون
+===================================================== */
+
+
+/* ================= HERO ================= */
+
+.news-detail-hero {
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+}
+
+.news-detail-hero-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.news-detail-category {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: #dff5f4;
+    color: #0c9fa3;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.news-detail-hero h1 {
+    color: #173b57;
+    font-size: clamp(26px, 4vw, 42px);
+    line-height: 1.9;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.news-detail-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #718494;
+    font-size: 13px;
+}
+
+
+/* ================= ARTICLE ================= */
+
+.news-article-section {
+    background: #ffffff;
+    padding: 65px 0;
+}
+
+.news-article-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.news-featured-image {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #edf5f7;
+    margin-bottom: 40px;
+}
+
+.news-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-article-content {
+    color: #526879;
+    font-size: 16px;
+    line-height: 2.5;
+}
+
+.news-article-content h2 {
+    color: #173b57;
+    font-size: 25px;
+    line-height: 1.8;
+    margin: 35px 0 15px;
+}
+
+.news-article-content h3 {
+    color: #173b57;
+    font-size: 21px;
+    margin: 28px 0 12px;
+}
+
+.news-article-content p {
+    margin-bottom: 22px;
+}
+
+.news-article-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 18px;
+    margin: 25px 0;
+}
+
+.news-article-content ul,
+.news-article-content ol {
+    padding-right: 25px;
+    margin-bottom: 25px;
+}
+
+.news-article-content li {
+    margin-bottom: 12px;
+}
+
+
+/* ================= ARTICLE FOOTER ================= */
+
+.news-article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 30px;
+    margin-top: 45px;
+    border-top: 1px solid #e8f0f3;
+}
+
+.news-back-link {
+    color: #0ca6a9;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+/* ================= RELATED NEWS ================= */
+
+.related-news {
+    background: #f5fafc;
+    padding: 65px 0;
+}
+
+.related-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.news-detail-empty {
+    padding: 65px 25px;
+    text-align: center;
+    background: #f5fafc;
+    border-radius: 24px;
+}
+
+.news-detail-empty h2 {
+    color: #173b57;
+    margin-bottom: 15px;
+}
+
+.news-detail-empty p {
+    color: #8193a2;
+    line-height: 2.2;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .related-news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .news-detail-hero {
+        padding: 50px 20px;
+    }
+
+    .news-article-section {
+        padding: 40px 20px;
+    }
+
+    .news-featured-image {
+        height: 280px;
+        margin-bottom: 25px;
+    }
+
+    .news-article-content {
+        font-size: 15px;
+    }
+
+    .news-article-content h2 {
+        font-size: 22px;
+    }
+
+    .related-news-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .news-featured-image {
+        height: 220px;
+    }
+
+    .news-detail-meta {
+        gap: 12px;
+    }
+
+    .news-article-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* breadcrumb: اندازه‌ی مناسب برای لمس در موبایل */
+.news-detail-breadcrumb a {
+    display: inline-block;
+    padding: 8px 4px;
+    min-height: 32px;
+}

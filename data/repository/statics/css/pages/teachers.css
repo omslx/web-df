@@ -1,0 +1,209 @@
+/* =====================================================
+   TEACHERS PAGE
+   صفحه مدرسان هنرستان دارالفنون
+===================================================== */
+
+
+/* ================= HERO ================= */
+
+.teachers-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+}
+
+.teachers-hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(32, 180, 190, 0.10);
+    top: -150px;
+    left: -100px;
+}
+
+.teachers-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.teachers-hero-content h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.7;
+    color: #173b57;
+    margin: 20px 0;
+    font-weight: 900;
+}
+
+.teachers-hero-content h1 span {
+    color: #13aeb3;
+}
+
+.teachers-hero-content p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #647789;
+    font-size: 17px;
+    line-height: 2.2;
+}
+
+
+/* ================= INTRODUCTION ================= */
+
+.teachers-intro {
+    background: #ffffff;
+}
+
+
+/* ================= TEACHERS LIST ================= */
+
+.teachers-list-section {
+    background: #f5fafc;
+}
+
+.teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.teachers-empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 65px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #c9dfe5;
+    border-radius: 24px;
+}
+
+.teachers-empty-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    background: #e4f8f7;
+    color: #13aeb3;
+    font-size: 35px;
+}
+
+.teachers-empty-state h3 {
+    color: #173b57;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.teachers-empty-state p {
+    color: #8193a2;
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 500px;
+    margin: auto;
+}
+
+
+/* ================= VOTING ================= */
+
+.teachers-voting {
+    background: #ffffff;
+}
+
+.voting-content {
+    max-width: 750px;
+    margin: auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: #f2fafb;
+    border: 1px solid #e3f0f2;
+    border-radius: 28px;
+}
+
+.voting-content h2 {
+    color: #173b57;
+    font-size: 30px;
+    margin: 22px 0 15px;
+}
+
+.voting-content p {
+    color: #718494;
+    font-size: 15px;
+    line-height: 2.2;
+    margin-bottom: 25px;
+}
+
+.voting-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: #e0f5f2;
+    color: #078b88;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .teachers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .teachers-hero {
+        padding: 75px 20px;
+    }
+
+    .teachers-hero-content p {
+        font-size: 15px;
+    }
+
+    .teachers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teachers-empty-state {
+        padding: 45px 20px;
+    }
+
+    .voting-content {
+        padding: 40px 20px;
+    }
+
+    .voting-content h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .teachers-empty-state h3 {
+        font-size: 18px;
+    }
+
+    .voting-status {
+        font-size: 12px;
+    }
+
+}
