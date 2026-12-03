@@ -31,13 +31,13 @@ repository/
 
 ## اجرا
 
-از پوشه‌ای که `main.py` در آن است:
+از پوشه‌ای که `../main.py` در آن است:
 
 ```bash
 uv run uvicorn main:app --reload
 ```
 
-> **مهم:** تا وقتی mount در `main.py` روی `/static` است و HTMLها `/statics` می‌خواهند، استایل و اسکریپت لود نمی‌شود؛ و غیر از `/` روتی وجود ندارد. جزئیات و راه‌حل در `HANDOFF_TO_BACKEND.md`. (این دستور اجرا روی پروژه‌ی واقعی آزمایش **نشده**؛ فرانت‌اند با یک سرور آزمایشی موقت تست شده.)
+> **مهم:** تا وقتی mount در `../main.py` روی `/static` است و HTMLها `/statics` می‌خواهند، استایل و اسکریپت لود نمی‌شود؛ و غیر از `/` روتی وجود ندارد. جزئیات و راه‌حل در `HANDOFF_TO_BACKEND.md`. (این دستور اجرا روی پروژه‌ی واقعی آزمایش **نشده**؛ فرانت‌اند با یک سرور آزمایشی موقت تست شده.)
 
 ## آزمایش
 
@@ -49,7 +49,7 @@ uv run uvicorn main:app --reload
 
 ## اتصال به API
 
-همه‌ی تماس‌ها از `repository/statics/js/api.js` می‌گذرند. مسیرها در `ENDPOINTS` و نام فیلدها در بخش `FIELD MAPPING` است. همه‌ی endpointها **پیشنهادی** هستند: `API_INTEGRATION_REQUIREMENTS.md`.
+همه‌ی تماس‌ها از `../statics` می‌گذرند. مسیرها در `ENDPOINTS` و نام فیلدها در بخش `FIELD MAPPING` است. همه‌ی endpointها **پیشنهادی** هستند: `API_INTEGRATION_REQUIREMENTS.md`.
 
 ## محدودیت‌های فعلی
 

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from starlette.staticfiles import StaticFiles
 from starlette.templating import Jinja2Templates
-from data.remote import MainScreenRouter
+from infrastructure.remote import MainScreenRouter
 
 app = FastAPI()
 templates = Jinja2Templates(

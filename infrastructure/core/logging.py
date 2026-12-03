@@ -1,0 +1,23 @@
+import logging
+
+from infrastructure.core.config import settings
+
+
+def setup_logging() -> None:
+    logging.basicConfig(
+        level=(
+            logging.DEBUG
+            if settings.DEBUG
+            else logging.INFO
+        ),
+        format=(
+            "%(asctime)s | "
+            "%(levelname)s | "
+            "%(name)s | "
+            "%(message)s"
+        ),
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+
+
+logger = logging.getLogger("app")
