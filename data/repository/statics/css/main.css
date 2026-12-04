@@ -1349,3 +1349,86 @@ img {
     padding: 8px 4px;
     min-height: 32px;
 }
+
+
+/* =========================================================
+   100. DESIGN #4 — عناصر مشترک صفحه‌های داخلی
+   اشکال مورب در گوشه‌ی hero همه‌ی صفحه‌ها (هماهنگ با صفحه‌ی اصلی)
+   ========================================================= */
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"]) main > section:first-of-type {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"]) main > section:first-of-type::before,
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"]) main > section:first-of-type::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 0;
+    filter: none;
+    opacity: 1;
+}
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"]) main > section:first-of-type::before {
+    top: 0;
+    width: min(22%, 280px);
+    height: 55%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"]) main > section:first-of-type::after {
+    bottom: 0;
+    right: auto;
+    top: auto;
+    width: min(14%, 180px);
+    height: 40%;
+    background: linear-gradient(45deg, var(--color-secondary) 0%, #1aa6c9 100%);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+@media (max-width: 600px) {
+    :is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+        [data-page="news"], [data-page="announcements"], [data-page="contact"],
+        [data-page="developers"]) main > section:first-of-type::before {
+        width: 32%;
+        height: 28%;
+    }
+
+    :is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+        [data-page="news"], [data-page="announcements"], [data-page="contact"],
+        [data-page="developers"]) main > section:first-of-type::after {
+        display: none;
+    }
+}
+
+/* عنوان بخش‌ها در صفحه‌ی تماس/توسعه‌دهندگان: وسط‌چین و هم‌اندازه با خانه */
+div.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+div.section-title h2 {
+    margin-bottom: 8px;
+}
+
+div.section-title p {
+    font-size: var(--font-size-md, 1rem);
+    font-weight: var(--font-weight-regular, 400);
+    color: var(--color-text-secondary);
+}
