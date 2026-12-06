@@ -2,8 +2,8 @@
    DAROLFONUN SCHOOL
    FIELDS PAGE (رشته‌های تحصیلی)
    ---------------------------------------------------------
-   BACKEND CONNECTION: data.js -> getFieldsList()
-   (GET /api/fields - پیشنهادی، هنوز پیاده‌سازی نشده)
+   BACKEND CONNECTION: api.js -> getFieldsList()
+   (GET /api/fields - پیاده‌سازی شده؛ فقط رشته‌های فعال)
 
    IMPORTANT:
    وجود یک رشته‌ی فنی‌وحرفه‌ای در کشور به معنی ارائه‌ی آن در

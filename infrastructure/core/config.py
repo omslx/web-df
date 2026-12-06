@@ -15,6 +15,7 @@ class Settings(BaseSettings):
 
     DEBUG: bool = False
     API_PREFIX: str = "/api"
+    DATABASE_ECHO: bool = False
 
     SECRET_KEY: SecretStr | None = None
     DATABASE_URL: str | None = None

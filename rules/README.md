@@ -1,60 +1,66 @@
 # سایت هنرستان دارالفنون (web-df)
 
-وب‌سایت فارسی و راست‌به‌چپ هنرستان دارالفنون، شهرکرد، شهرستان بن. این مخزن شامل فرانت‌اند (HTML/CSS/JavaScript خالص) و پوسته‌ی اولیه‌ی بک‌اند FastAPI است.
+وب‌سایت فارسی و راست‌به‌چپ هنرستان دارالفنون، شهرکرد، شهرستان بن. این مخزن شامل رابط کاربری وب و بک‌اند FastAPI است.
 
-**وضعیت بک‌اند:** هنوز شروع نشده است. فقط route صفحه‌ی اصلی موجود است و هیچ API‌ای کار نمی‌کند. فرانت‌اند کامل ساخته شده و تا اتصال بک‌اند «حالت خالی» یا «خطا» نشان می‌دهد؛ هیچ داده‌ی ساختگی ندارد.
+## وضعیت پروژه
+
+- صفحات عمومی سایت آماده‌اند.
+- endpointهای عمومی خواندن اخبار، اطلاعیه‌ها، رشته‌های فعال و مدرسان تأییدشده به بک‌اند متصل شده‌اند.
+- ساختار اولیه دیتابیس و مدل‌های محتوای عمومی ایجاد شده‌اند.
+- دیتابیس تازه عمداً داده ساختگی ندارد؛ فهرست‌ها تا زمان ورود محتوای واقعی خالی خواهند بود.
+- پنل مدیریت، احراز هویت مدیر، نظرسنجی و فرم تماس هنوز پیاده‌سازی نشده‌اند.
+
+جزئیات قرارداد API در `API_INTEGRATION_REQUIREMENTS.md` و وضعیت تست‌ها در `FRONTEND_STATUS.md` آمده است.
 
 ## فناوری‌ها
 
-HTML5، CSS3، JavaScript با ماژول‌های ES6 (بدون فریم‌ورک و بدون وابستگی). فونت: Estedad. بک‌اند: Python، FastAPI، Jinja2.
+HTML5، CSS3، JavaScript با ماژول‌های ES6، Python، FastAPI، Jinja2 و SQLAlchemy Async.
 
-## ساختار
+## ساختار کلی
 
 ```text
 repository/
+├── infrastructure/
+│   ├── core/
+│   ├── database/
+│   ├── data/
+│   ├── models/
+│   ├── repositories/
+│   ├── schemas/
+│   ├── services/
+│   ├── viewmodels/
+│   └── views/
 ├── statics/
-│   ├── css/        main.css, responsive.css, components/, pages/
-│   ├── fonts/      Estedad
-│   ├── images/     developers/ news/ placeholders/ polls/ school/ teachers/
+│   ├── css/
+│   ├── fonts/
+│   ├── images/
 │   └── js/
-│       ├── main.js        تنها نقطه‌ی ورود (هدر، فوتر و منطق هر صفحه)
-│       ├── api.js         تنها محل ارتباط با API (+ نگاشت فیلدها)
-│       ├── components/    header.js, footer.js
-│       ├── pages/         منطق هر صفحه
-│       └── utils/         date.js, helpers.js, validation.js
-└── templates/
-    ├── index.html
-    └── pages/             about, fields, teachers, news, news-detail, announcements, contact, developers, 404
+├── templates/
+├── rules/
+├── main.py
+├── pyproject.toml
+└── uv.lock
 ```
 
-مسیر فایل‌ها در HTML همه `/statics/...` است.
+تمام مسیرهای استاتیک در HTML با `/statics/...` آغاز می‌شوند و FastAPI همین مسیر را mount می‌کند.
 
 ## اجرا
 
-از پوشه‌ای که `../main.py` در آن است:
+از ریشه پروژه:
 
-```bash
+```powershell
 uv run uvicorn main:app --reload
 ```
 
-> **مهم:** تا وقتی mount در `../main.py` روی `/static` است و HTMLها `/statics` می‌خواهند، استایل و اسکریپت لود نمی‌شود؛ و غیر از `/` روتی وجود ندارد. جزئیات و راه‌حل در `HANDOFF_TO_BACKEND.md`. (این دستور اجرا روی پروژه‌ی واقعی آزمایش **نشده**؛ فرانت‌اند با یک سرور آزمایشی موقت تست شده.)
+- سایت: `http://127.0.0.1:8000`
+- مستندات API: `http://127.0.0.1:8000/docs`
+- سلامت API: `http://127.0.0.1:8000/api/health`
 
-## آزمایش
+در صورت خالی بودن `DATABASE_URL` در فایل محلی `.env`، SQLite در `data/web_df.sqlite3` استفاده می‌شود.
 
-نتایج و محدودیت‌ها: `FRONTEND_STATUS.md`. برای آزمایش دستی: هر صفحه را در عرض‌های ۳۲۰ تا ۱۴۴۰ باز کنید، منوی موبایل را با صفحه‌کلید امتحان کنید، و خاموش‌بودن API را ببینید (باید حالت خطا با «تلاش دوباره» نشان دهد).
+## قراردادهای همکاری
 
-## قراردادهای کد
-
-کامنت‌ها طبق `DEVELOPMENT_RULES.md` با برچسب‌های `EDIT HERE`, `BACKEND CONNECTION`, `API DATA`, `TODO`, `IMPORTANT`, `DO NOT REMOVE`, `PLACEHOLDER` نوشته شده‌اند. محتوای API همیشه با `textContent` درج می‌شود.
-
-## اتصال به API
-
-همه‌ی تماس‌ها از `../statics` می‌گذرند. مسیرها در `ENDPOINTS` و نام فیلدها در بخش `FIELD MAPPING` است. همه‌ی endpointها **پیشنهادی** هستند: `API_INTEGRATION_REQUIREMENTS.md`.
-
-## محدودیت‌های فعلی
-
-بک‌اند وجود ندارد؛ نظرسنجی غیرفعال است؛ فرم تماس ساخته نشده؛ لوگو، favicon و تصاویر رسمی منتظر فایل‌اند؛ دامنه و canonical منتظر انتشارند.
-
-## تیم
-
-جواد بهارلو (VEXOR) ‏— فرانت‌اند · حسین بهارلو (AVSBRA) ‏— سئو، استقرار، دامنه و هاست · محمد امین احمدی (MSLX) ‏— بک‌اند
+- قرارداد مسیرها و فیلدهای API فقط در مستند `API_INTEGRATION_REQUIREMENTS.md` نگهداری می‌شود.
+- تمام تماس‌های فرانت‌اند با API از `statics/js/api.js` عبور می‌کند.
+- داده‌ی ساختگی برای نمایش موفقیت یا پرکردن فهرست‌ها اضافه نمی‌شود.
+- endpointهای نوشتن عمومی بدون احراز هویت و مجوز مدیر ایجاد نمی‌شوند.

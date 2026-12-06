@@ -10,21 +10,30 @@ from infrastructure.core.config import BASE_DIR, settings
 from infrastructure.core.exceptions import register_exception_handlers
 from infrastructure.core.logging import logger, setup_logging
 from infrastructure.core.middleware import RequestLoggingMiddleware
-from infrastructure.views import pages_router, users_router
+from infrastructure.database.session import close_database, initialize_database
+from infrastructure.views import (
+    pages_router,
+    public_content_router,
+    users_router,
+)
 
 setup_logging()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Manage application startup and shutdown."""
+    """Initialize database resources on startup and release them on shutdown."""
+    await initialize_database()
     logger.info(
         "Starting %s in %s mode",
         settings.APP_NAME,
         settings.APP_ENV,
     )
-    yield
-    logger.info("Shutting down %s", settings.APP_NAME)
+    try:
+        yield
+    finally:
+        await close_database()
+        logger.info("Shutting down %s", settings.APP_NAME)
 
 
 app = FastAPI(
@@ -51,7 +60,8 @@ else:
         STATIC_DIR,
     )
 
-# Register API and health routes before the page router's catch-all 404 route.
+# Register JSON APIs before the HTML catch-all page router.
+app.include_router(public_content_router, prefix=settings.API_PREFIX)
 app.include_router(users_router, prefix=settings.API_PREFIX)
 
 

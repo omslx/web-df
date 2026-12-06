@@ -1,9 +1,9 @@
-"""Application service layer.
+"""Application service layer."""
 
-Services coordinate application use cases and delegate persistence to
-repositories. They should not contain HTTP routing or SQL query details.
-"""
-
+from infrastructure.services.public_content_service import PublicContentService
 from infrastructure.services.user_service import UserService
 
-__all__ = ["UserService"]
+__all__ = [
+    "UserService",
+    "PublicContentService",
+]

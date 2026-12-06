@@ -2,8 +2,8 @@
    DAROLFONUN SCHOOL
    NEWS PAGE (فهرست اخبار)
    ---------------------------------------------------------
-   BACKEND CONNECTION: داده از data.js -> getNewsList()
-   (GET /api/news - پیشنهادی، هنوز پیاده‌سازی نشده)
+   BACKEND CONNECTION: داده از api.js -> getNewsList()
+   (GET /api/news - پیاده‌سازی شده)
 
    IMPORTANT: هیچ خبر ساختگی نمایش داده نمی‌شود.
    اگر بک‌اند در دسترس نباشد، حالت خطا با «تلاش دوباره» دیده می‌شود.
