@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     APP_ENV: Literal["development", "testing", "production"] = "development"
 
     DEBUG: bool = False
+    API_PREFIX: str = "/api"
 
     SECRET_KEY: SecretStr | None = None
     DATABASE_URL: str | None = None

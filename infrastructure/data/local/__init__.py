@@ -1,6 +1,6 @@
 """Adapters for local file-based data sources."""
 
-from app.data.local.json_storage import (
+from infrastructure.data.local.json_storage import (
     JSONFileStorage,
     LocalStorageError,
     LocalStorageNotFoundError,

@@ -1,45 +1,8 @@
-"""Application settings loaded from environment variables and a root .env file."""
+"""Backward-compatible exports for application settings.
 
-from functools import lru_cache
-from pathlib import Path
-from typing import Literal
+The canonical settings implementation lives in infrastructure.core.config.
+"""
 
-from pydantic import SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from infrastructure.core.config import BASE_DIR, Settings, get_settings, settings
 
-
-# Project root: the directory that contains app/, templates/, static/ and .env.
-BASE_DIR = Path(__file__).resolve().parents[2]
-
-
-class Settings(BaseSettings):
-    """Typed application configuration.
-
-    Environment variables take precedence over values in the .env file.
-    Field names are case-insensitive when reading environment variables.
-    """
-
-    APP_NAME: str = "My Application"
-    APP_ENV: Literal["development", "testing", "production"] = "development"
-    DEBUG: bool = False
-    API_PREFIX: str = "/api"
-    # These are optional until the database and authentication layers are wired up.
-    SECRET_KEY: SecretStr | None = None
-    DATABASE_URL: str | None = None
-
-    model_config = SettingsConfigDict(
-        env_file=BASE_DIR / ".env",
-        env_file_encoding="utf-8",
-        case_sensitive=False,
-        extra="ignore",
-    )
-
-
-@lru_cache(maxsize=1)
-def get_settings() -> Settings:
-    """Return one cached settings instance for the application process."""
-    return Settings()
-
-
-# Convenient shared instance. Use get_settings as a FastAPI dependency when needed.
-settings = get_settings()
+__all__ = ["BASE_DIR", "Settings", "get_settings", "settings"]

@@ -7,8 +7,8 @@ register concrete implementations using ``app.dependency_overrides``.
 
 from fastapi import HTTPException, status
 
-from app.models.user import User
-from app.services.user_service import UserService
+from infrastructure.models.user import User
+from infrastructure.services.user_service import UserService
 
 
 def get_user_service() -> UserService:
