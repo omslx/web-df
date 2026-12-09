@@ -2,8 +2,8 @@
    DAROLFONUN SCHOOL
    ANNOUNCEMENTS PAGE (اطلاعیه‌ها)
    ---------------------------------------------------------
-   BACKEND CONNECTION: api.js -> getAnnouncementsList()
-   (GET /api/announcements - پیاده‌سازی شده)
+   BACKEND CONNECTION: data.js -> getAnnouncementsList()
+   (GET /api/announcements - پیشنهادی، هنوز پیاده‌سازی نشده)
 
    IMPORTANT: اولویت/وضعیت فقط در صورت وجود در داده‌ی واقعی نمایش
    داده می‌شود؛ اطلاعیه‌ی ساختگی ساخته نمی‌شود.

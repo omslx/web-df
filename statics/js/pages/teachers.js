@@ -2,8 +2,8 @@
    DAROLFONUN SCHOOL
    TEACHERS PAGE (مدرسان)
    ---------------------------------------------------------
-   BACKEND CONNECTION: api.js -> getTeachersList()
-   (GET /api/teachers - پیاده‌سازی شده؛ فقط مدرسان تأییدشده)
+   BACKEND CONNECTION: data.js -> getTeachersList()
+   (GET /api/teachers - پیشنهادی، هنوز پیاده‌سازی نشده)
 
    IMPORTANT: هیچ مدرس، امتیاز یا نتیجه‌ی نظرسنجی ساختگی ساخته
    نمی‌شود. جست‌وجو فقط روی داده‌ی واقعی دریافت‌شده کار می‌کند و

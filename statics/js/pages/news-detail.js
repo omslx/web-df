@@ -2,8 +2,8 @@
    DAROLFONUN SCHOOL
    NEWS DETAIL PAGE (جزئیات خبر)
    ---------------------------------------------------------
-   BACKEND CONNECTION: api.js -> getNewsItem(id)
-   (GET /api/news/{id} - پیاده‌سازی شده)
+   BACKEND CONNECTION: data.js -> getNewsItem(id)
+   (GET /api/news/{id} - پیشنهادی، هنوز پیاده‌سازی نشده)
 
    URL مورد انتظار: /news-detail?id=<شناسه>
    IMPORTANT:

@@ -254,7 +254,8 @@ export function apiUpload(endpoint, file, fieldName = "file") {
    ========================================================= */
 
 // BACKEND CONNECTION:
-// FastAPI این مسیر را به‌صورت GET /api/health ارائه می‌کند.
+// پس از مشخص شدن مسیر health check در FastAPI
+// مقدار endpoint را با مسیر واقعی هماهنگ کنید.
 
 export async function checkAPIConnection() {
     try {
@@ -281,7 +282,8 @@ export async function checkAPIConnection() {
    ========================================================= */
 
 // EDIT HERE: آدرس صفحه‌ها فقط از همین‌جا ساخته شوند.
-// صفحه /news-detail در FastAPI ثبت شده و شناسه را از query string می‌گیرد.
+// IMPORTANT: روتر فعلی بک‌اند فقط "/" را سرو می‌کند؛ مسیر
+// "/news-detail" باید توسط محمدامین به FastAPI اضافه شود.
 export const ROUTES = Object.freeze({
     newsDetail: id => `/news-detail?id=${encodeURIComponent(id)}`
 });
@@ -290,21 +292,23 @@ export const ROUTES = Object.freeze({
 /* =========================================================
    13. FIELD MAPPING (نگاشت نام فیلدها)
    ---------------------------------------------------------
-   قرارداد پاسخ با FastAPI:
-   نام فیلدهای raw.xxx با Schemaهای بک‌اند هماهنگ شده‌اند.
-   اگر قرارداد تغییر کرد، نگاشت را فقط در همین بخش اصلاح کنید.
+   IMPORTANT / TODO (هماهنگی با MSLX):
+   نام فیلدهای پاسخ API هنوز توافق نشده است. نام‌های سمت راست
+   (raw.xxx) فقط «پیشنهاد» هستند. پس از تعیین قرارداد، تغییر
+   فقط در همین بخش انجام می‌شود و بقیه‌ی کد فرانت‌اند دست‌نخورده
+   می‌ماند.
    ========================================================= */
 
 // API DATA: خبر
 function normalizeNews(raw) {
     return {
-        id: raw.id,
-        title: raw.title,
-        summary: raw.summary,
-        body: raw.content,
-        imageUrl: raw.image_url,
-        publishedAt: raw.published_at,
-        category: raw.category
+        id: raw.id,                       // TODO: نام فیلد شناسه
+        title: raw.title,                 // TODO: نام فیلد عنوان
+        summary: raw.summary,             // TODO: نام فیلد خلاصه
+        body: raw.content,                // TODO: نام فیلد متن کامل
+        imageUrl: raw.image_url,          // TODO: نام فیلد تصویر
+        publishedAt: raw.published_at,    // TODO: نام و قالب تاریخ انتشار
+        category: raw.category            // TODO: آیا دسته‌بندی وجود دارد؟
     };
 }
 
@@ -314,7 +318,7 @@ function normalizeAnnouncement(raw) {
         id: raw.id,
         title: raw.title,
         description: raw.description,
-        category: raw.category,
+        category: raw.category,           // TODO: نوع یا اولویت اطلاعیه (در صورت وجود)
         publishedAt: raw.published_at
     };
 }
@@ -325,9 +329,9 @@ function normalizeField(raw) {
         id: raw.id,
         name: raw.name,
         description: raw.description,
-        category: raw.category,
+        category: raw.category,           // TODO: گروه/زمینه‌ی رشته (مثلاً صنعت، خدمات)
         imageUrl: raw.image_url,
-        isActive: raw.is_active === true
+        isActive: raw.is_active !== false // TODO: بک‌اند فقط رشته‌های فعال را برگرداند
     };
 }
 
@@ -335,7 +339,7 @@ function normalizeField(raw) {
 function normalizeTeacher(raw) {
     return {
         id: raw.id,
-        name: raw.full_name,
+        name: raw.full_name,              // TODO: نام فیلد نام مدرس
         specialization: raw.specialization,
         description: raw.description,
         imageUrl: raw.image_url
@@ -348,12 +352,13 @@ function normalizeTeacher(raw) {
    ---------------------------------------------------------
    Page JavaScript -> این توابع -> apiGet -> FastAPI
 
-   قراردادهای زیر در FastAPI پیاده‌سازی شده‌اند.
-   پاسخ فهرست‌ها آرایه JSON است و endpoint جزئیات خبر یک شیء برمی‌گرداند.
-   مستندات قرارداد: rules/API_INTEGRATION_REQUIREMENTS.md
+   IMPORTANT:
+   هیچ‌کدام از endpointهای زیر هنوز وجود ندارد (بک‌اند شروع
+   نشده). همه «پیشنهادی» هستند و باید توسط محمدامین (MSLX)
+   تأیید شوند. مستندات: API_INTEGRATION_REQUIREMENTS.md
    ========================================================= */
 
-// BACKEND CONNECTION: مسیرهای خواندن عمومی در FastAPI پیاده‌سازی شده‌اند.
+// BACKEND CONNECTION: با قرارداد نهایی API هماهنگ شود.
 const ENDPOINTS = Object.freeze({
     news: "news",
     announcements: "announcements",
@@ -366,8 +371,8 @@ const ENDPOINTS = Object.freeze({
     preRegistrations: "pre-registrations"
 });
 
-// API DATA: فهرست‌های عمومی FastAPI به‌صورت آرایه JSON برگردانده می‌شوند.
-// toList همچنان items را هم برای سازگاری آینده پشتیبانی می‌کند.
+// API DATA: پاسخ فهرست باید آرایه یا شیء دارای items باشد.
+// TODO: شکل نهایی پاسخ فهرست (صفحه‌بندی؟) با MSLX توافق شود.
 function toList(response) {
     if (Array.isArray(response)) return response;
     if (response && Array.isArray(response.items)) return response.items;
