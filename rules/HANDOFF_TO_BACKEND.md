@@ -1,6 +1,9 @@
-# تحویل فرانت‌اند به بک‌اند
+# وضعیت اتصال فرانت‌اند به بک‌اند
 
-**برای:** محمد امین احمدی (MSLX)  **از:** جواد بهارلو (VEXOR)
+**فرانت‌اند:** HTML/CSS/JavaScript خالص در پوشه `statics/`
+**بک‌اند:** FastAPI در فایل ریشه `main.py`
+**مسیر قالب‌ها:** `templates/`
+**پکیج برنامه:** `infrastructure/`
 
 فرانت‌اند بدون بک‌اند کامل و قابل‌استفاده است (حالت‌های خالی و خطا طراحی شده‌اند). این سند ساختار جدید پروژه را در نظر می‌گیرد: `statics/` و `templates/` در ریشه هستند. هیچ فایل پایتونی توسط فرانت‌اند تغییر نکرده است.
 
@@ -23,7 +26,7 @@
 | `/fields` | `pages/fields.html` |
 | `/teachers` | `pages/teachers.html` |
 | `/news` | `pages/news.html` |
-| `/news-detail` (با `?id=`) | `pages/news-detail.html` |
+| `/news-detail?id=<id>` | `pages/news-detail.html` |
 | `/announcements` | `pages/announcements.html` |
 | `/gallery` | `pages/gallery.html` (جدید) |
 | `/library` | `pages/library.html` (جدید) |
@@ -44,7 +47,7 @@
 
 - `GET /api/news`, `GET /api/news/{id}`
 - `GET /api/announcements`
-- `GET /api/fields` (فقط رشته‌های فعال)
+- `GET /api/fields`
 - `GET /api/teachers`
 - `GET /api/gallery`, `GET /api/library`, `GET /api/teaser` (جدید)
 - `GET /api/status-notices?state=active|archive` (جدید؛ فقط موارد تأییدشده)
@@ -72,10 +75,9 @@
 
 همه‌ی ارتباط‌ها از **یک فایل** عبور می‌کنند: `statics/js/api.js`.
 
-- آدرس پایه: `API_BASE_URL`
-- مسیرها: `ENDPOINTS`
-- نام فیلدها: بخش **FIELD MAPPING** (`normalizeNews` و ...)
-- کامنت‌های `BACKEND CONNECTION` / `API DATA` / `TODO` در همان فایل و صفحه‌ها محل‌ها را نشان می‌دهند.
+```powershell
+uv run uvicorn main:app --reload
+```
 
 ## ۷. چیزهایی که باید با هم تصمیم بگیریم
 

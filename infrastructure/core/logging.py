@@ -4,6 +4,11 @@ from infrastructure.core.config import settings
 
 
 def setup_logging() -> None:
+    # Keep async database and event-loop internals out of normal app logs.
+    logging.getLogger("aiosqlite").setLevel(logging.WARNING)
+    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
+    logging.getLogger("asyncio").setLevel(logging.INFO)
+
     logging.basicConfig(
         level=(
             logging.DEBUG

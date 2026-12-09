@@ -726,6 +726,195 @@
 
 
 /* =========================================================
+   99. DESIGN #4 — «مدرن و پویا»
+   اشکال مورب در hero، عکس سمت راست، بخش سرمه‌ای رشته‌ها
+   ========================================================= */
+
+/* ---------- HERO ---------- */
+
+.hero-section {
+    padding: 0;
+    background: linear-gradient(135deg, #ffffff 0%, var(--color-primary-light) 100%);
+}
+
+/* اشکال هندسی گوشه‌ی چپ (آبی بالا، فیروزه‌ای پایین) */
+.hero-section::before,
+.hero-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    top: 0;
+    width: 22%;
+    height: 38%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.hero-section::after {
+    bottom: 0;
+    width: 16%;
+    height: 30%;
+    background: linear-gradient(45deg, var(--color-secondary) 0%, #1aa6c9 100%);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+/* متن سمت چپ، عکس سمت راست (مثل طرح)؛ متن همچنان راست‌به‌چپ است */
+.hero-container {
+    direction: ltr;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0;
+    align-items: stretch;
+    min-height: 560px;
+    max-width: none;          /* تمام‌عرض؛ عکس به لبه‌ی راست می‌رسد */
+    padding: 0;
+    margin-inline: 0;
+    width: 100%;
+}
+
+.hero-content {
+    direction: rtl;
+    align-self: center;
+    padding: 70px 40px 70px 8%;
+}
+
+.hero-title {
+    color: var(--color-primary-dark);
+}
+
+.hero-visual {
+    direction: rtl;
+    position: relative;
+    z-index: 0;
+    display: flex;
+    min-height: 420px;
+}
+
+/* جای عکس: تا رسیدن عکس رسمی، سطحی خنثی و صادقانه */
+.hero-visual .hero-image-placeholder {
+    flex: 1;
+    width: auto;
+    min-height: 100%;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+    background: linear-gradient(160deg, #1d4f91 0%, #10558E 55%, #0c3a6b 100%);
+    color: #ffffff;
+}
+
+.hero-visual .hero-image-placeholder p,
+.hero-visual .hero-image-placeholder small {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* وقتی عکس رسمی گذاشته شد */
+.hero-visual .hero-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 900px) {
+
+    .hero-section::before { width: 34%; height: 18%; }
+    .hero-section::after  { display: none; }
+
+    .hero-container {
+        direction: rtl;
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .hero-content { padding: 70px 20px 30px; }
+
+    .hero-visual {
+        min-height: 260px;
+    }
+
+    .hero-visual .hero-image-placeholder,
+    .hero-visual .hero-photo {
+        clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* ---------- FIELDS: بخش سرمه‌ای ---------- */
+
+.fields-section {
+    background: linear-gradient(180deg, #0f2a5c 0%, #0a1f45 100%);
+    color: #ffffff;
+}
+
+.fields-section .section-title,
+.fields-section .section-subtitle {
+    color: #ffffff;
+}
+
+.fields-section .section-subtitle {
+    opacity: 0.8;
+}
+
+.fields-section .section-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.fields-section .empty-state,
+.fields-section .loading-state {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.fields-section .btn-outline {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.fields-section .btn-outline:hover {
+    background: #ffffff;
+    color: var(--color-primary-dark);
+}
+
+
+/* درباره‌ی مجموعه: متن و دکمه وسط‌چین */
+.about-preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* ---------- DARK MODE OVERRIDES FOR DESIGN #4 ---------- */
+
+[data-theme="dark"] .hero-section {
+    background: linear-gradient(
+        135deg,
+        var(--color-background) 0%,
+        var(--color-surface) 100%
+    );
+}
+
+[data-theme="dark"] .hero-title {
+    color: var(--color-text);
+}
+
+[data-theme="dark"] .hero-visual .hero-image-placeholder {
+    background: linear-gradient(160deg, #17345f 0%, #123d63 55%, #0b2949 100%);
+}
+
+[data-theme="dark"] .fields-section {
+    background: linear-gradient(180deg, #091a38 0%, #06152e 100%);
+}
+
+/* =========================================================
    END OF HOME PAGE STYLES
    ========================================================= */
 

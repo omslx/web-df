@@ -2,14 +2,14 @@
 
 from typing import Protocol
 
-from app.core.exceptions import (
+from infrastructure.core.exceptions import (
     AppException,
     NotFoundException,
     UnauthorizedException,
 )
-from app.core.security import hash_password, verify_password
-from app.models.user import User
-from app.schemas.user import PasswordChange, UserCreate, UserUpdate
+from infrastructure.core.security import hash_password, verify_password
+from infrastructure.models.user import User
+from infrastructure.schemas.user import PasswordChange, UserCreate, UserUpdate
 
 
 class UserRepositoryProtocol(Protocol):

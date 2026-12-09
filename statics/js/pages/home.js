@@ -2,7 +2,7 @@
    DAROLFONUN SCHOOL
    HOME PAGE (صفحه اصلی)
    ---------------------------------------------------------
-   BACKEND CONNECTION: data.js -> getNewsList / getAnnouncementsList / getFieldsList
+   BACKEND CONNECTION: api.js -> getNewsList / getAnnouncementsList / getFieldsList
 
    IMPORTANT:
    - اگر داده‌ای نباشد یا بک‌اند در دسترس نباشد، همان «حالت خالی»

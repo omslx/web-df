@@ -8,16 +8,16 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
 
-from app.models.user import User
-from app.schemas.common import MessageResponse
-from app.schemas.user import (
+from infrastructure.models.user import User
+from infrastructure.schemas.common import MessageResponse
+from infrastructure.schemas.user import (
     PasswordChange,
     UserCreate,
     UserResponse,
     UserUpdate,
 )
-from app.services.user_service import UserService
-from app.views.dependencies import get_current_user, get_user_service
+from infrastructure.services.user_service import UserService
+from infrastructure.views.dependencies import get_current_user, get_user_service
 
 
 UserServiceDep = Annotated[UserService, Depends(get_user_service)]
