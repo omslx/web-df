@@ -10,7 +10,7 @@
     position: relative;
     overflow: hidden;
     padding: 95px 20px;
-    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-surface-soft));
 }
 
 .announcements-hero::before {
@@ -33,22 +33,22 @@
 }
 
 .announcements-hero-content h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     line-height: 1.7;
-    color: #173b57;
+    color: var(--color-heading);
     margin: 20px 0;
     font-weight: 900;
 }
 
 .announcements-hero-content h1 span {
-    color: #13aeb3;
+    color: var(--color-link-2);
 }
 
 .announcements-hero-content p {
     max-width: 650px;
     margin: auto;
-    color: #647789;
-    font-size: 17px;
+    color: var(--color-text-secondary);
+    font-size: 1.062rem;
     line-height: 2.2;
 }
 
@@ -56,7 +56,7 @@
 /* ================= ANNOUNCEMENTS LIST ================= */
 
 .announcements-list-section {
-    background: #f5fafc;
+    background: var(--color-surface-soft);
 }
 
 .announcements-list {
@@ -74,8 +74,8 @@
     align-items: flex-start;
     gap: 22px;
     padding: 28px;
-    background: #ffffff;
-    border: 1px solid #e8f0f3;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 20px;
     transition: transform 0.3s ease,
                 box-shadow 0.3s ease;
@@ -94,9 +94,9 @@
     align-items: center;
     justify-content: center;
     border-radius: 18px;
-    background: #e4f8f7;
-    color: #0ca6a9;
-    font-size: 25px;
+    background: var(--color-secondary-light);
+    color: var(--color-link-2);
+    font-size: 1.562rem;
 }
 
 .announcement-content {
@@ -104,22 +104,22 @@
 }
 
 .announcement-content h3 {
-    color: #173b57;
-    font-size: 19px;
+    color: var(--color-heading);
+    font-size: 1.188rem;
     line-height: 1.8;
     margin-bottom: 10px;
 }
 
 .announcement-content p {
-    color: #738494;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2.2;
 }
 
 .announcement-date {
     display: inline-block;
-    color: #13aeb3;
-    font-size: 12px;
+    color: var(--color-link-2);
+    font-size: 0.75rem;
     margin-bottom: 12px;
 }
 
@@ -127,7 +127,7 @@
 /* ================= IMPORTANT ANNOUNCEMENT ================= */
 
 .announcement-card.important {
-    border-right: 4px solid #13aeb3;
+    border-right: 4px solid #7C3AED;
 }
 
 .announcement-badge {
@@ -135,9 +135,9 @@
     padding: 5px 12px;
     margin-bottom: 12px;
     border-radius: 20px;
-    background: #fff1e9;
+    background: var(--color-accent-light);
     color: #d97742;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 800;
 }
 
@@ -147,20 +147,20 @@
 .announcements-empty {
     padding: 65px 25px;
     text-align: center;
-    background: #ffffff;
-    border: 1px dashed #c9dfe5;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border-dark);
     border-radius: 24px;
 }
 
 .announcements-empty h3 {
-    color: #173b57;
-    font-size: 21px;
+    color: var(--color-heading);
+    font-size: 1.312rem;
     margin-bottom: 15px;
 }
 
 .announcements-empty p {
-    color: #8193a2;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2.2;
 }
 
@@ -174,7 +174,7 @@
     }
 
     .announcements-hero-content p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .announcement-card {
@@ -183,7 +183,7 @@
     }
 
     .announcement-content h3 {
-        font-size: 17px;
+        font-size: 1.062rem;
     }
 
 }
@@ -206,7 +206,7 @@
     }
 
     .announcements-empty h3 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
 }

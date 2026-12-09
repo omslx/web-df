@@ -369,6 +369,24 @@ export function createListView(options) {
     }
     loading.setAttribute("role", "status");
 
+    // اسکلت بارگذاری (حس سرعت بیشتر)؛ فقط تزئینی است.
+    if (!loading.querySelector(".skeleton-grid")) {
+        const grid = document.createElement("div");
+        grid.className = "skeleton-grid";
+        grid.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 3; i++) {
+            const card = document.createElement("div");
+            card.className = "skeleton-card";
+            for (const cls of ["skeleton-line short", "skeleton-line", "skeleton-line"]) {
+                const line = document.createElement("span");
+                line.className = "skeleton " + cls;
+                card.appendChild(line);
+            }
+            grid.appendChild(card);
+        }
+        loading.appendChild(grid);
+    }
+
     const empty = ensureStateElement(list, `${prefix}-empty`, "empty-state", emptyTitle, emptyText);
     const error = ensureStateElement(list, `${prefix}-error`, "error-state", errorTitle, errorText);
     error.setAttribute("role", "alert");
@@ -403,3 +421,16 @@ export function createListView(options) {
 /* =========================================================
    END OF HELPERS
    ========================================================= */
+
+
+/* =========================================================
+   14. DOM SHORTCUT
+   ساخت امن یک المان (فقط createElement / textContent)
+   ========================================================= */
+
+export function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}

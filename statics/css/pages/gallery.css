@@ -1,0 +1,32 @@
+/* =========================================================
+   GALLERY PAGE (گالری تصاویر)
+   ========================================================= */
+
+.gallery-hero { padding: 80px 0 50px; text-align: center; background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-light) 100%); }
+.gallery-hero h1 { margin-bottom: 14px; font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 850; color: var(--color-heading); }
+.gallery-hero p { max-width: 640px; margin-inline: auto; padding-inline: 20px; line-height: 2; color: var(--color-text-secondary); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chips[hidden] { display: none; }
+.chip { min-height: 44px; padding: 0 18px; border: 1px solid var(--color-border-dark); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--color-primary); background: var(--color-primary); color: #FFFFFF; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.gallery-item { display: block; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-soft); cursor: zoom-in; aspect-ratio: 4 / 3; }
+.gallery-thumb { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-normal); }
+@media (hover: hover) { .gallery-item:hover .gallery-thumb { transform: scale(1.05); } }
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; }
+.lightbox[hidden] { display: none; }
+.lightbox-backdrop { position: absolute; inset: 0; background: rgba(10, 10, 30, 0.92); }
+.lightbox-figure { position: relative; margin: 0; max-width: min(92vw, 1100px); text-align: center; }
+.lightbox-image { max-width: 100%; max-height: 78vh; border-radius: var(--radius-md); }
+.lightbox-caption { margin-top: 12px; color: #FFFFFF; line-height: 1.9; }
+.lightbox-counter { position: absolute; top: 16px; inset-inline-start: 16px; color: #FFFFFF; font-size: 0.875rem; }
+.lightbox-btn { position: absolute; width: 48px; height: 48px; border: 0; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.16); color: #FFFFFF; font: inherit; font-size: 1.5rem; cursor: pointer; }
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.3); }
+.lightbox-close { top: 12px; inset-inline-end: 12px; }
+.lightbox-prev { top: 50%; right: 12px; transform: translateY(-50%); }
+.lightbox-next { top: 50%; left: 12px; transform: translateY(-50%); }
+body.lightbox-open { overflow: hidden; }

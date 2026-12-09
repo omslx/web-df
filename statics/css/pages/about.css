@@ -10,7 +10,7 @@
     position: relative;
     overflow: hidden;
     padding: 100px 0;
-    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-surface-soft));
 }
 
 .about-hero::before {
@@ -33,22 +33,22 @@
 }
 
 .about-hero-content h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     line-height: 1.7;
-    color: #173b57;
+    color: var(--color-heading);
     margin: 20px 0;
     font-weight: 900;
 }
 
 .about-hero-content h1 span {
-    color: #13aeb3;
+    color: var(--color-link-2);
 }
 
 .about-hero-content p {
     max-width: 650px;
     margin: 0 auto 30px;
-    color: #647789;
-    font-size: 17px;
+    color: var(--color-text-secondary);
+    font-size: 1.062rem;
     line-height: 2.2;
 }
 
@@ -56,7 +56,7 @@
 /* ================= INTRODUCTION ================= */
 
 .about-introduction {
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
 .about-introduction-content {
@@ -68,15 +68,15 @@
 }
 
 .about-text h3 {
-    font-size: 27px;
-    color: #173b57;
+    font-size: 1.688rem;
+    color: var(--color-heading);
     margin-bottom: 22px;
 }
 
 .about-text p {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 2.3;
-    color: #647789;
+    color: var(--color-text-secondary);
     margin-bottom: 18px;
 }
 
@@ -85,7 +85,7 @@
     min-height: 330px;
     border-radius: 28px;
     overflow: hidden;
-    background: #edf7fa;
+    background: var(--color-surface-soft);
 }
 
 /* BACKEND CONNECTION:
@@ -101,7 +101,7 @@
     align-items: center;
     padding: 30px;
     text-align: center;
-    background: linear-gradient(145deg, #e1f4f7, #f1faff);
+    background: linear-gradient(145deg, var(--color-primary-light), var(--color-surface-soft));
 }
 
 .placeholder-icon {
@@ -113,19 +113,19 @@
     border-radius: 25px;
     background: #16afb5;
     color: white;
-    font-size: 42px;
+    font-size: 2.625rem;
     font-weight: 900;
     margin-bottom: 20px;
 }
 
 .image-placeholder strong {
-    color: #173b57;
-    font-size: 19px;
+    color: var(--color-heading);
+    font-size: 1.188rem;
 }
 
 .image-placeholder p {
-    color: #8193a2;
-    font-size: 13px;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
     margin-top: 10px;
     line-height: 2;
 }
@@ -134,7 +134,7 @@
 /* ================= GOALS ================= */
 
 .about-goals {
-    background: #f5fafc;
+    background: var(--color-surface-soft);
 }
 
 .goals-grid {
@@ -145,10 +145,10 @@
 }
 
 .goal-card {
-    background: #ffffff;
+    background: var(--color-surface);
     padding: 30px 24px;
     border-radius: 22px;
-    border: 1px solid #e8f0f3;
+    border: 1px solid var(--color-border);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -163,23 +163,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e4f8f7;
-    color: #0ca6a9;
+    background: var(--color-secondary-light);
+    color: var(--color-link-2);
     border-radius: 17px;
-    font-size: 19px;
+    font-size: 1.188rem;
     font-weight: 900;
     margin-bottom: 23px;
 }
 
 .goal-card h3 {
-    font-size: 19px;
-    color: #173b57;
+    font-size: 1.188rem;
+    color: var(--color-heading);
     margin-bottom: 15px;
 }
 
 .goal-card p {
-    color: #738494;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2.1;
 }
 
@@ -189,7 +189,7 @@
 .about-vision {
     position: relative;
     overflow: hidden;
-    background: #173b57;
+    background: #1E1B4B;
     padding: 90px 0;
 }
 
@@ -213,20 +213,20 @@
 }
 
 .vision-content .section-badge {
-    background: rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--color-surface) 12%, transparent);
     color: #75e2df;
 }
 
 .vision-content h2 {
     color: #ffffff;
-    font-size: clamp(27px, 4vw, 40px);
+    font-size: clamp(1.688rem, 4vw, 2.5rem);
     margin: 25px 0;
     line-height: 1.8;
 }
 
 .vision-content p {
     color: #d0e0e9;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 2.3;
     margin-bottom: 30px;
 }
@@ -235,7 +235,7 @@
 /* ================= CTA ================= */
 
 .about-cta {
-    background: #eaf8fa;
+    background: var(--color-primary-light);
 }
 
 .cta-content {
@@ -246,14 +246,14 @@
 }
 
 .cta-content h2 {
-    color: #173b57;
-    font-size: clamp(24px, 4vw, 34px);
+    color: var(--color-heading);
+    font-size: clamp(1.5rem, 4vw, 2.125rem);
     line-height: 1.8;
     margin-bottom: 15px;
 }
 
 .cta-content p {
-    color: #718494;
+    color: var(--color-text-muted);
     line-height: 2;
     margin-bottom: 25px;
 }
@@ -291,11 +291,11 @@
     }
 
     .about-text h3 {
-        font-size: 23px;
+        font-size: 1.438rem;
     }
 
     .about-text p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .about-vision {
@@ -316,7 +316,7 @@
     }
 
     .about-hero-content p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
 }

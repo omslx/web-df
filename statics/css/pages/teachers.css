@@ -10,7 +10,7 @@
     position: relative;
     overflow: hidden;
     padding: 100px 20px;
-    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-surface-soft));
 }
 
 .teachers-hero::before {
@@ -33,22 +33,22 @@
 }
 
 .teachers-hero-content h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     line-height: 1.7;
-    color: #173b57;
+    color: var(--color-heading);
     margin: 20px 0;
     font-weight: 900;
 }
 
 .teachers-hero-content h1 span {
-    color: #13aeb3;
+    color: var(--color-link-2);
 }
 
 .teachers-hero-content p {
     max-width: 650px;
     margin: 0 auto;
-    color: #647789;
-    font-size: 17px;
+    color: var(--color-text-secondary);
+    font-size: 1.062rem;
     line-height: 2.2;
 }
 
@@ -56,14 +56,14 @@
 /* ================= INTRODUCTION ================= */
 
 .teachers-intro {
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
 
 /* ================= TEACHERS LIST ================= */
 
 .teachers-list-section {
-    background: #f5fafc;
+    background: var(--color-surface-soft);
 }
 
 .teachers-grid {
@@ -81,8 +81,8 @@
     width: 100%;
     padding: 65px 25px;
     text-align: center;
-    background: #ffffff;
-    border: 1px dashed #c9dfe5;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border-dark);
     border-radius: 24px;
 }
 
@@ -94,20 +94,20 @@
     justify-content: center;
     margin: 0 auto 22px;
     border-radius: 22px;
-    background: #e4f8f7;
-    color: #13aeb3;
-    font-size: 35px;
+    background: var(--color-secondary-light);
+    color: var(--color-link-2);
+    font-size: 2.188rem;
 }
 
 .teachers-empty-state h3 {
-    color: #173b57;
-    font-size: 21px;
+    color: var(--color-heading);
+    font-size: 1.312rem;
     margin-bottom: 15px;
 }
 
 .teachers-empty-state p {
-    color: #8193a2;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2.2;
     max-width: 500px;
     margin: auto;
@@ -117,7 +117,7 @@
 /* ================= VOTING ================= */
 
 .teachers-voting {
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
 .voting-content {
@@ -125,20 +125,20 @@
     margin: auto;
     padding: 55px 30px;
     text-align: center;
-    background: #f2fafb;
-    border: 1px solid #e3f0f2;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
     border-radius: 28px;
 }
 
 .voting-content h2 {
-    color: #173b57;
-    font-size: 30px;
+    color: var(--color-heading);
+    font-size: 1.875rem;
     margin: 22px 0 15px;
 }
 
 .voting-content p {
-    color: #718494;
-    font-size: 15px;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
     line-height: 2.2;
     margin-bottom: 25px;
 }
@@ -151,7 +151,7 @@
     border-radius: 12px;
     background: #e0f5f2;
     color: #078b88;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 700;
 }
 
@@ -174,7 +174,7 @@
     }
 
     .teachers-hero-content p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .teachers-grid {
@@ -190,7 +190,7 @@
     }
 
     .voting-content h2 {
-        font-size: 25px;
+        font-size: 1.562rem;
     }
 
 }
@@ -199,11 +199,11 @@
 @media (max-width: 480px) {
 
     .teachers-empty-state h3 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .voting-status {
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 
 }

@@ -14,6 +14,10 @@
 
 
     <!-- اتصال به فایل‌های CSS -->
+    <link rel="icon" href="/statics/images/logo/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/statics/images/logo/favicon-32.png">
+    <link rel="apple-touch-icon" href="/statics/images/logo/apple-touch-icon.png">
+        <link rel="preload" href="/statics/fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/statics/css/main.css">
     <link rel="stylesheet" href="/statics/css/responsive.css">
 
@@ -28,6 +32,7 @@
 
     <link rel="stylesheet" href="/statics/css/components/buttons.css">
     <link rel="stylesheet" href="/statics/css/components/cards.css">
+    <link rel="stylesheet" href="/statics/css/components/search.css">
 
     <!-- SEO: Open Graph / Twitter. TODO (AVSBRA): og:url و og:image پس از قطعی‌شدن دامنه و تصویر رسمی اضافه شوند. -->
     <meta property="og:type" content="website">
@@ -38,7 +43,9 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="اطلاعیه‌ها | هنرستان دارالفنون">
     <meta name="twitter:description" content="آخرین اطلاعیه‌ها، اخبار و اطلاع‌رسانی‌های هنرستان دارالفنون شهر بن.">
-    <meta name="theme-color" content="#1769AA">
+    <meta name="theme-color" content="#4F46E5">
+    <script src="/statics/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/statics/css/components/ui.css">
 </head>
 
 <body data-page="announcements">
@@ -51,12 +58,9 @@
             <!-- BRAND -->
             <a href="/" class="header-brand"
                aria-label="صفحه اصلی هنرستان دارالفنون">
-                <!-- PLACEHOLDER:
-                     پس از طراحی لوگوی رسمی،
-                     تصویر لوگو از بک‌اند یا فایل استاتیک دریافت شود.
-                -->
-                <div class="header-brand-logo">
-                    د
+                <!-- لوگوی رسمی: statics/images/logo/logo-mark.png (فقط نماد؛ نام هنرستان کنار آن به‌صورت متن است) -->
+                <div class="header-brand-logo header-brand-logo--image">
+                    <img src="/statics/images/logo/logo-mark.png" alt="" width="48" height="48" decoding="async">
                 </div>
                 <div class="header-brand-text">
                     <span class="header-brand-title">
@@ -101,13 +105,31 @@
                             اطلاعیه‌ها
                         </a>
                     </li>
+                    <li class="header-nav-item">
+                        <a href="/library" class="header-nav-link">
+                            کتابخانه
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/gallery" class="header-nav-link">
+                            گالری
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/contact" class="header-nav-link">
+                            ارتباط با ما
+                        </a>
+                    </li>
                 </ul>
             </nav>
             <!-- HEADER ACTIONS -->
             <div class="header-actions">
-                <a href="/contact"
+                <button type="button" class="header-search-toggle" aria-label="جست‌وجو در سایت" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </button>
+                <a href="/pre-registration"
                    class="header-contact-btn">
-                    ارتباط با ما
+                    پیش‌ثبت‌نام
                 </a>
                 <!-- MOBILE MENU BUTTON -->
                 <button
@@ -159,6 +181,26 @@
                     </a>
                 </li>
                 <li>
+                    <a href="/library" class="mobile-nav-link">
+                        کتابخانه
+                    </a>
+                </li>
+                <li>
+                    <a href="/gallery" class="mobile-nav-link">
+                        گالری
+                    </a>
+                </li>
+                <li>
+                    <a href="/status" class="mobile-nav-link">
+                        وضعیت و اطلاعیه‌های مهم
+                    </a>
+                </li>
+                                <li>
+                    <a href="/pre-registration" class="mobile-nav-contact">
+                        پیش‌ثبت‌نام
+                    </a>
+                </li>
+                <li>
                     <a href="/contact" class="mobile-nav-contact">
                         ارتباط با ما
                     </a>
@@ -171,6 +213,13 @@
     <!-- ================= MAIN ================= -->
 
     <main id="main-content">
+
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <ol>
+            <li><a href="/">صفحه اصلی</a></li>
+            <li aria-current="page">اطلاعیه‌ها</li>
+        </ol>
+    </nav>
 
         <!-- HERO SECTION -->
 
@@ -268,6 +317,10 @@
                     <li><a href="/teachers">مدرسان</a></li>
                     <li><a href="/news">اخبار</a></li>
                     <li><a href="/announcements">اطلاعیه‌ها</a></li>
+                    <li><a href="/library">کتابخانه</a></li>
+                    <li><a href="/gallery">گالری</a></li>
+                    <li><a href="/status">وضعیت و اطلاعیه‌های مهم</a></li>
+                    <li><a href="/pre-registration">پیش‌ثبت‌نام</a></li>
                     <li><a href="/contact">ارتباط با ما</a></li>
                     <li><a href="/developers">توسعه‌دهندگان سایت</a></li>
                 </ul>
@@ -288,6 +341,7 @@
 
                 <p>
                     <a class="footer-phone" href="tel:03833723750" dir="ltr">03833723750</a>
+                    <button type="button" class="btn-small footer-copy" data-copy="03833723750">کپی شماره</button>
                 </p>
             </div>
 

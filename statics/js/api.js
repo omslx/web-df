@@ -363,7 +363,12 @@ const ENDPOINTS = Object.freeze({
     news: "news",
     announcements: "announcements",
     fields: "fields",
-    teachers: "teachers"
+    teachers: "teachers",
+    gallery: "gallery",
+    library: "library",
+    statusNotices: "status-notices",
+    teaser: "teaser",
+    preRegistrations: "pre-registrations"
 });
 
 // API DATA: پاسخ فهرست باید آرایه یا شیء دارای items باشد.
@@ -401,9 +406,128 @@ export async function getTeachersList() {
     return toList(await apiGet(ENDPOINTS.teachers)).map(normalizeTeacher);
 }
 
+
 /* TODO (پس از تأیید قرارداد): ثبت رأی مدرسان.
    عمداً تابع submitVote اینجا نیست؛ تا وقتی endpoint و روش جلوگیری
    از رأی تکراری (ماده ۲۱ قوانین) توافق نشده، ارسال ممنوع است. */
+
+
+/* =========================================================
+   15. گالری، کتابخانه، اطلاعیه‌ی وضعیت، تیزر، پیش‌ثبت‌نام
+   ---------------------------------------------------------
+   PROPOSED - NOT IMPLEMENTED - REQUIRES BACKEND DEVELOPER APPROVAL
+   نام فیلدها (سمت راست raw.xxx) فقط پیشنهاد هستند؛ پس از توافق با
+   MSLX فقط همین بخش تغییر می‌کند.
+   ========================================================= */
+
+// API DATA: تصویر گالری
+function normalizeGalleryItem(raw) {
+    return {
+        id: raw.id,
+        title: raw.title,
+        alt: raw.alt_text,                // TODO: متن جایگزین (Alt) از پنل مدیریت
+        imageUrl: raw.image_url,          // TODO: تصویر اصلی
+        thumbUrl: raw.thumb_url,          // TODO: تصویر کوچک (برای سرعت)
+        category: raw.category,
+        width: raw.width,
+        height: raw.height
+    };
+}
+
+// API DATA: منبع کتابخانه‌ی دیجیتال
+function normalizeLibraryItem(raw) {
+    return {
+        id: raw.id,
+        title: raw.title,
+        description: raw.description,
+        fileUrl: raw.file_url,            // TODO: آدرس فایل (دانلود/مشاهده)
+        fileSize: raw.file_size,          // TODO: حجم به بایت
+        format: raw.format,               // TODO: مثلاً "pdf"
+        fieldName: raw.field_name,        // TODO: رشته‌ی مرتبط
+        category: raw.category
+    };
+}
+
+// API DATA: اطلاعیه‌ی تعطیلی / تغییر وضعیت (فقط موارد تأییدشده)
+// IMPORTANT: تأیید مدیر مجاز سمت سرور انجام می‌شود؛ API فقط موارد
+// «منتشرشده» را برگرداند. فرانت‌اند اطلاعات تأییدنشده را نمایش نمی‌دهد.
+function normalizeStatusNotice(raw) {
+    return {
+        id: raw.id,
+        type: raw.type,                   // TODO: closure | hours_change | remote_learning | other
+        title: raw.title,
+        message: raw.message,
+        startsAt: raw.starts_at,          // TODO: شروع اعتبار (ISO)
+        endsAt: raw.ends_at,              // TODO: پایان اعتبار (ISO)
+        publishedAt: raw.published_at
+    };
+}
+
+// API DATA: تیزر
+function normalizeTeaser(raw) {
+    return {
+        title: raw.title,
+        videoUrl: raw.video_url,          // TODO: آدرس ویدیو
+        posterUrl: raw.poster_url         // TODO: تصویر پیش‌نمایش
+    };
+}
+
+// BACKEND CONNECTION: GET /api/gallery
+export async function getGalleryList() {
+    return toList(await apiGet(ENDPOINTS.gallery)).map(normalizeGalleryItem);
+}
+
+// BACKEND CONNECTION: GET /api/library
+export async function getLibraryList() {
+    return toList(await apiGet(ENDPOINTS.library)).map(normalizeLibraryItem);
+}
+
+// BACKEND CONNECTION: GET /api/status-notices?state=active|archive
+export async function getStatusNotices(state = "active") {
+    return toList(await apiGet(ENDPOINTS.statusNotices, { state })).map(normalizeStatusNotice);
+}
+
+// BACKEND CONNECTION: GET /api/teaser  (در نبود تیزر null برمی‌گرداند)
+export async function getTeaser() {
+    try {
+        const raw = await apiGet(ENDPOINTS.teaser);
+        return raw && raw.video_url ? normalizeTeaser(raw) : null;
+    } catch {
+        return null;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   PRE-REGISTRATION (پیش‌ثبت‌نام)
+   ---------------------------------------------------------
+   IMPORTANT / DO NOT REMOVE:
+   تا وقتی قرارداد API توسط محمدامین تأیید و endpoint ساخته نشده،
+   هیچ درخواستی ارسال نمی‌شود و هرگز «ثبت شد» یا کد پیگیری ساختگی
+   نمایش داده نمی‌شود. پس از آماده‌شدن بک‌اند، فقط همین مقدار را
+   true کنید.
+   --------------------------------------------------------- */
+export const PRE_REGISTRATION_CONTRACT_APPROVED = false;
+
+function assertPreRegistrationEnabled() {
+    if (!PRE_REGISTRATION_CONTRACT_APPROVED) {
+        throw new APIError("پیش‌ثبت‌نام آنلاین هنوز فعال نشده است.");
+    }
+}
+
+// BACKEND CONNECTION: POST /api/pre-registrations  (multipart/form-data)
+// SECURITY: داده‌ی شخصی؛ فقط روی HTTPS. چیزی در localStorage ذخیره نمی‌شود.
+export async function submitPreRegistration(formData) {
+    assertPreRegistrationEnabled();
+    return apiRequest(ENDPOINTS.preRegistrations, { method: "POST", body: formData });
+}
+
+// BACKEND CONNECTION: POST /api/pre-registrations/status  { code }
+// (کد پیگیری در بدنه می‌رود، نه در آدرس، تا در لاگ‌ها نماند)
+export async function getPreRegistrationStatus(code) {
+    assertPreRegistrationEnabled();
+    return apiPost(`${ENDPOINTS.preRegistrations}/status`, { code });
+}
 
 
 /* =========================================================

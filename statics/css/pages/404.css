@@ -1,151 +1,98 @@
-/* =====================================================
-   404 ERROR PAGE
-   صفحه خطای پیدا نشدن صفحه
-===================================================== */
-
-
-/* ================= MAIN CONTAINER ================= */
+/* =========================================================
+   DAROLFONUN SCHOOL
+   404 PAGE (صفحه‌ی جدا از سایت، مینیمال)
+   ---------------------------------------------------------
+   فقط به main.css (رنگ‌ها و فونت) و buttons.css وابسته است.
+   ========================================================= */
 
 .error-page {
-    min-height: 85vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
-    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    background:
+        radial-gradient(circle at 85% 10%, rgba(124, 58, 237, 0.10), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(79, 70, 229, 0.10), transparent 45%),
+        var(--color-background);
+}
+
+.error-main {
+    width: 100%;
+    max-width: 560px;
+    padding: 40px 24px;
     text-align: center;
 }
 
-.error-content {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-}
-
-
-/* ================= ERROR NUMBER ================= */
+/* ---------- ۴ ⚙ ۴ ---------- */
 
 .error-code {
-    margin-bottom: 10px;
-    color: #13aeb3;
-    font-size: clamp(100px, 20vw, 180px);
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 28px;
+}
+
+.error-digit {
+    font-size: clamp(6rem, 26vw, 10.62rem);
     font-weight: 900;
     line-height: 1;
-    letter-spacing: 8px;
-    text-shadow: 5px 8px 0 rgba(19, 174, 179, 0.10);
+    color: var(--color-link);
 }
 
-
-/* ================= ERROR TITLE ================= */
-
-.error-content h1 {
-    margin: 25px 0 15px;
-    color: #173b57;
-    font-size: clamp(25px, 5vw, 36px);
-    font-weight: 900;
+.error-gear {
+    width: clamp(78px, 21vw, 140px);
+    height: auto;
+    fill: var(--color-accent);
+    animation: error-spin 14s linear infinite;
 }
 
-.error-content p {
-    max-width: 480px;
-    margin: 0 auto 30px;
-    color: #738494;
-    font-size: 15px;
-    line-height: 2.3;
+@keyframes error-spin {
+    to { transform: rotate(360deg); }
 }
 
+/* ---------- TEXT ---------- */
 
-/* ================= ERROR ICON ================= */
+.error-title {
+    margin-bottom: 12px;
+    font-size: clamp(1.375rem, 5vw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.6;
+    color: var(--color-text);
+}
 
-.error-icon {
-    width: 90px;
-    height: 90px;
+.error-text {
+    margin-bottom: 32px;
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--color-text-secondary);
+}
+
+/* ---------- LINKS ---------- */
+
+.error-links {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 25px;
-    border-radius: 28px;
-    background: #e0f6f5;
-    color: #13aeb3;
-    font-size: 42px;
-}
-
-
-/* ================= ACTION BUTTONS ================= */
-
-.error-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
-}
-
-.error-actions a {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    min-width: 150px;
-    padding: 13px 24px;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
+    gap: 6px 22px;
+    margin-top: 28px;
+}
+
+.error-links a {
+    padding: 10px 4px;          /* ناحیه‌ی لمس مناسب */
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
     text-decoration: none;
-    transition: all 0.3s ease;
 }
 
-.error-home-button {
-    background: #13aeb3;
-    color: #ffffff;
+.error-links a:hover {
+    color: var(--color-link);
+    text-decoration: underline;
 }
 
-.error-home-button:hover {
-    background: #0c9298;
-    transform: translateY(-3px);
-}
-
-.error-back-button {
-    background: #ffffff;
-    color: #173b57;
-    border: 1px solid #dce8ed;
-}
-
-.error-back-button:hover {
-    background: #edf7fa;
-    transform: translateY(-3px);
-}
-
-
-/* ================= RESPONSIVE ================= */
-
-@media (max-width: 600px) {
-
-    .error-page {
-        min-height: 80vh;
-        padding: 45px 20px;
-    }
-
-    .error-code {
-        letter-spacing: 3px;
-    }
-
-    .error-icon {
-        width: 75px;
-        height: 75px;
-        font-size: 35px;
-    }
-
-    .error-content p {
-        font-size: 14px;
-    }
-
-    .error-actions {
-        flex-direction: column;
-    }
-
-    .error-actions a {
-        width: 100%;
-        max-width: 280px;
-    }
-
+.error-brand {
+    margin-top: 36px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
 }

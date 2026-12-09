@@ -1,0 +1,476 @@
+/* =========================================================
+   DAROLFONUN SCHOOL
+   COMPONENT: UI (عناصر مشترک تکمیلی)
+   ---------------------------------------------------------
+   کنترل‌های نمایش، دکمه‌ی تماس، اعلان بالای سایت، اسکلت بارگذاری،
+   نان‌ریز، ظاهر شدن نرم، واکنش دکمه‌ها و کارت‌ها.
+   ========================================================= */
+
+
+/* =========================================================
+   01. HEADER: ICON BUTTONS + SMART HEADER
+   ========================================================= */
+
+.site-header {
+    transition: height var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.site-header.scrolled {
+    height: 68px;
+    box-shadow: var(--shadow-md);
+}
+
+.header-icon-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.header-icon-btn:hover {
+    background: var(--color-primary-light);
+    color: var(--color-link);
+}
+
+.header-icon-btn .icon {
+    display: inline-flex;
+}
+
+.header-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ماه در حالت روشن، خورشید در حالت تیره */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: inline-flex; }
+
+/* ---------- اندازه‌ی متن ---------- */
+
+.scale-menu {
+    position: relative;
+}
+
+.scale-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: 60;
+    min-width: 200px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.scale-popover[hidden] { display: none; }
+
+.scale-group {
+    display: flex;
+    gap: 6px;
+}
+
+.scale-option {
+    flex: 1;
+    min-height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.scale-option[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.mobile-display {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.mobile-display-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 480px) {
+    .scale-menu { display: none; }
+}
+
+@media (min-width: 481px) {
+    .mobile-display { display: none; }
+}
+
+
+/* =========================================================
+   02. CALL BAR (دکمه‌ی تماس ثابت؛ فقط موبایل)
+   ========================================================= */
+
+.call-bar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .call-bar {
+        position: fixed;
+        inset-inline: 16px;
+        bottom: 16px;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        border-radius: var(--radius-full);
+        background: var(--color-accent);
+        color: #1E1B4B;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .call-bar::before {
+        content: "☎";
+        margin-inline-end: 10px;
+    }
+
+    body.has-call-bar {
+        padding-bottom: 84px;
+    }
+
+    /* دکمه‌ی بازگشت به بالا نباید زیر دکمه‌ی تماس بماند */
+    body.has-call-bar .back-to-top {
+        bottom: 86px;
+    }
+
+    body.search-open .call-bar { display: none; }
+}
+
+
+/* =========================================================
+   03. NOTICE BAR (اعلان برجسته‌ی بالای سایت)
+   ========================================================= */
+
+.notice-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--color-accent);
+    color: #1E1B4B;
+    font-size: 0.9375rem;
+}
+
+.notice-bar-label {
+    flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    background: #1E1B4B;
+    color: #FFFFFF;
+    font-size: 0.8125rem;
+}
+
+.notice-bar-text {
+    min-width: 0;
+    font-weight: 600;
+}
+
+.notice-bar-link {
+    flex-shrink: 0;
+    color: #1E1B4B;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.notice-bar-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: #1E1B4B;
+    font: inherit;
+    cursor: pointer;
+}
+
+.notice-bar-close:hover { background: rgba(30, 27, 75, 0.12); }
+
+@media (max-width: 600px) {
+    .notice-bar { flex-wrap: wrap; justify-content: flex-start; }
+}
+
+
+/* =========================================================
+   04. BREADCRUMB (نان‌ریز)
+   ========================================================= */
+
+.breadcrumb {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 0 auto;
+    padding: 6px 20px;
+    max-width: var(--container-max, 1200px);
+    list-style: none;
+    font-size: 0.875rem;
+}
+
+.breadcrumb li + li::before {
+    content: "‹";
+    margin-inline-end: 10px;
+    color: var(--color-text-muted);
+}
+
+.breadcrumb a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover { color: var(--color-link); text-decoration: underline; }
+
+.breadcrumb [aria-current="page"] {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   05. SKELETON (اسکلت بارگذاری)
+   ========================================================= */
+
+.skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.skeleton {
+    display: block;
+    height: 14px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-surface-soft) 25%, var(--color-border) 50%, var(--color-surface-soft) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+.skeleton.short { width: 40%; }
+
+@keyframes skeleton-shimmer {
+    to { background-position: -200% 0; }
+}
+
+
+/* =========================================================
+   06. REVEAL (ظاهر شدن نرم هنگام اسکرول)
+   ========================================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   07. واکنش دکمه‌ها و کارت‌ها (لمس و موس)
+   ========================================================= */
+
+.btn,
+.header-icon-btn,
+.call-bar {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.btn:active,
+.header-icon-btn:active,
+.call-bar:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) {
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .quick-access-card,
+    .news-card,
+    .field-card,
+    .teacher-card,
+    .announcement-card,
+    .benefit-card,
+    .developer-card,
+    .library-card,
+    .status-card {
+        transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    }
+
+    .quick-access-card:hover,
+    .news-card:hover,
+    .field-card:hover,
+    .teacher-card:hover,
+    .announcement-card:hover,
+    .benefit-card:hover,
+    .developer-card:hover,
+    .library-card:hover,
+    .status-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+
+/* =========================================================
+   08. SHARE / COPY / VCARD
+   ========================================================= */
+
+.share-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.share-bar-title {
+    margin-inline-end: 6px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.btn-small {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.btn-small:hover {
+    border-color: var(--color-primary);
+    color: var(--color-link);
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+
+/* =========================================================
+   09. MARK (برجسته‌کردن عبارت جست‌وجو)
+   ========================================================= */
+
+mark {
+    padding: 0 2px;
+    border-radius: 3px;
+    background: var(--color-accent-light);
+    color: inherit;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   10. HEADER در عرض‌های خیلی کوچک (۳۲۰ تا ۳۸۰ پیکسل)
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .header-icon-btn,
+    .header-search-toggle,
+    .header-menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-actions { gap: 4px; }
+
+    .header-brand { min-width: 0; gap: 8px; }
+
+    .header-brand-title,
+    .header-brand-name { font-size: 0.9375rem; }
+}
+
+
+/* =========================================================
+   11. منوی دسکتاپ فشرده و عبور زودتر به منوی موبایل
+   (به‌خاطر افزوده‌شدن بخش‌های کتابخانه، گالری و ...)
+   ========================================================= */
+
+.header-nav-link {
+    white-space: nowrap;
+    padding-inline: 9px;
+}
+
+@media (max-width: 1200px) {
+
+    .header-nav,
+    .header-contact-btn {
+        display: none;
+    }
+
+    .header-menu-toggle {
+        display: inline-flex;
+    }
+}

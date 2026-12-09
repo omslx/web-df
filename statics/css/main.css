@@ -32,44 +32,44 @@
 :root {
 
     /* رنگ‌های اصلی */
-    --color-primary: #1769AA;
-    --color-primary-dark: #10558E;
-    --color-primary-light: #EAF4FC;
+    --color-primary: #4F46E5;
+    --color-primary-dark: #3730A3;
+    --color-primary-light: #EEF2FF;
 
-    --color-secondary: #16B8B0;
-    --color-secondary-dark: #109B94;
-    --color-secondary-light: #E6F8F7;
+    --color-secondary: #7C3AED;
+    --color-secondary-dark: #6D28D9;
+    --color-secondary-light: #F3E8FF;
 
-    --color-accent: #FFB84D;
-    --color-accent-light: #FFF4DF;
+    --color-accent: #F59E0B;
+    --color-accent-light: #FEF3C7;
 
     /* رنگ پس‌زمینه */
-    --color-background: #F7FAFD;
+    --color-background: #F8F9FF;
     --color-surface: #FFFFFF;
-    --color-surface-soft: #F1F6FA;
+    --color-surface-soft: #F1F2FB;
 
     /* رنگ نوشته‌ها */
-    --color-text: #183044;
-    --color-text-secondary: #637789;
-    --color-text-muted: #91A0AD;
+    --color-text: #14172B;
+    --color-text-secondary: #5B6178;
+    --color-text-muted: #7A8099;
     --color-text-light: #FFFFFF;
 
     /* رنگ وضعیت‌ها */
-    --color-success: #20A66A;
-    --color-success-light: #E8F7EF;
+    --color-success: #16A34A;
+    --color-success-light: #E8F8EE;
 
-    --color-warning: #E9A23B;
-    --color-warning-light: #FFF5E5;
+    --color-warning: #F59E0B;
+    --color-warning-light: #FEF3C7;
 
-    --color-danger: #DC5353;
-    --color-danger-light: #FDECEC;
+    --color-danger: #E11D48;
+    --color-danger-light: #FFE4E9;
 
-    --color-info: #3289D6;
-    --color-info-light: #EAF4FD;
+    --color-info: #3B82F6;
+    --color-info-light: #EAF1FF;
 
     /* حاشیه‌ها */
-    --color-border: #E3EAF0;
-    --color-border-dark: #CCD8E2;
+    --color-border: #E4E6F2;
+    --color-border-dark: #CBD0E4;
 
     /* فونت */
     --font-family: "Estedad", "Vazirmatn", Tahoma, sans-serif;
@@ -104,11 +104,11 @@
     --radius-full: 999px;
 
     /* سایه‌ها */
-    --shadow-xs: 0 2px 6px rgba(20, 50, 80, 0.04);
-    --shadow-sm: 0 4px 12px rgba(20, 50, 80, 0.06);
-    --shadow-md: 0 8px 24px rgba(20, 50, 80, 0.08);
-    --shadow-lg: 0 16px 40px rgba(20, 50, 80, 0.12);
-    --shadow-xl: 0 24px 60px rgba(20, 50, 80, 0.15);
+    --shadow-xs: 0 2px 6px rgba(30, 27, 75, 0.04);
+    --shadow-sm: 0 4px 12px rgba(30, 27, 75, 0.06);
+    --shadow-md: 0 8px 24px rgba(30, 27, 75, 0.08);
+    --shadow-lg: 0 16px 40px rgba(30, 27, 75, 0.12);
+    --shadow-xl: 0 24px 60px rgba(30, 27, 75, 0.15);
 
     /* اندازه‌های اصلی */
     --container-width: 1200px;
@@ -135,20 +135,8 @@
 
 [data-theme="dark"] {
 
-    --color-background: #101C28;
-    --color-surface: #182736;
-    --color-surface-soft: #203344;
-
-    --color-text: #F1F6FA;
-    --color-text-secondary: #B2C1CE;
-    --color-text-muted: #8295A5;
-
-    --color-border: #304454;
-    --color-border-dark: #41586B;
-
-    --color-primary-light: #1D3D59;
-    --color-secondary-light: #173F40;
-
+    /* رنگ‌های حالت تیره در بخش ۹۸ (THEME) همین فایل تعریف شده‌اند؛
+       اینجا فقط سایه‌ها نگه داشته شده‌اند. */
     --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.15);
     --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
@@ -309,11 +297,11 @@ b {
 }
 
 .text-primary {
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .text-secondary {
-    color: var(--color-secondary);
+    color: var(--color-link-2);
 }
 
 .text-muted {
@@ -441,7 +429,7 @@ b {
 }
 
 .btn-outline {
-    color: var(--color-primary);
+    color: var(--color-link);
     background-color: transparent;
     border-color: var(--color-primary);
 }
@@ -452,8 +440,8 @@ b {
 }
 
 .btn-white {
-    color: var(--color-primary);
-    background-color: #FFFFFF;
+    color: var(--color-link);
+    background-color: var(--color-surface);
 }
 
 .btn-white:hover {
@@ -466,7 +454,7 @@ b {
 }
 
 .btn-ghost:hover {
-    color: var(--color-primary);
+    color: var(--color-link);
     background-color: var(--color-primary-light);
 }
 
@@ -586,7 +574,7 @@ b {
     border-color: var(--color-primary);
 
     box-shadow:
-        0 0 0 3px rgba(23, 105, 170, 0.12);
+        0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
 .form-control::placeholder {
@@ -628,12 +616,12 @@ textarea.form-control {
 }
 
 .badge-primary {
-    color: var(--color-primary);
+    color: var(--color-link);
     background-color: var(--color-primary-light);
 }
 
 .badge-secondary {
-    color: var(--color-secondary-dark);
+    color: var(--color-link-2);
     background-color: var(--color-secondary-light);
 }
 
@@ -854,7 +842,7 @@ textarea.form-control {
 }
 
 .bg-white {
-    background-color: #FFFFFF;
+    background-color: var(--color-surface);
 }
 
 .bg-soft {
@@ -959,7 +947,7 @@ textarea.form-control {
         linear-gradient(
             90deg,
             transparent,
-            rgba(255, 255, 255, 0.5),
+            color-mix(in srgb, var(--color-surface) 50%, transparent),
             transparent
         );
 
@@ -1151,7 +1139,7 @@ textarea.form-control {
    ========================================================= */
 
 :focus-visible {
-    outline: 3px solid rgba(22, 184, 176, 0.5);
+    outline: 3px solid rgba(124, 58, 237, 0.5);
     outline-offset: 3px;
 }
 
@@ -1244,7 +1232,7 @@ textarea.form-control {
 
     body {
         color: #000000;
-        background-color: #FFFFFF;
+        background-color: var(--color-surface);
     }
 
     .no-print,
@@ -1348,4 +1336,168 @@ img {
     display: inline-block;
     padding: 8px 4px;
     min-height: 32px;
+}
+
+
+/* =========================================================
+   100. DESIGN #4 — عناصر مشترک صفحه‌های داخلی
+   اشکال مورب در گوشه‌ی hero همه‌ی صفحه‌ها (هماهنگ با صفحه‌ی اصلی)
+   ========================================================= */
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type::before,
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 0;
+    filter: none;
+    opacity: 1;
+}
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type::before {
+    top: 0;
+    width: min(22%, 280px);
+    height: 55%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+:is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+    [data-page="news"], [data-page="announcements"], [data-page="contact"],
+    [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type::after {
+    bottom: 0;
+    right: auto;
+    top: auto;
+    width: min(14%, 180px);
+    height: 40%;
+    background: linear-gradient(45deg, var(--color-secondary) 0%, #8B5CF6 100%);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+@media (max-width: 600px) {
+    :is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+        [data-page="news"], [data-page="announcements"], [data-page="contact"],
+        [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type::before {
+        width: 32%;
+        height: 28%;
+    }
+
+    :is([data-page="about"], [data-page="fields"], [data-page="teachers"],
+        [data-page="news"], [data-page="announcements"], [data-page="contact"],
+        [data-page="developers"], [data-page="gallery"], [data-page="library"], [data-page="status"], [data-page="pre-registration"]) main > section:first-of-type::after {
+        display: none;
+    }
+}
+
+/* عنوان بخش‌ها در صفحه‌ی تماس/توسعه‌دهندگان: وسط‌چین و هم‌اندازه با خانه */
+div.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+div.section-title h2 {
+    margin-bottom: 8px;
+}
+
+div.section-title p {
+    font-size: var(--font-size-md, 1rem);
+    font-weight: var(--font-weight-regular, 400);
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================================
+   98. THEME (حالت روشن / تیره)
+   ---------------------------------------------------------
+   - توکن‌های تکمیلی حالت روشن
+   - حالت تیره با ‎data-theme="dark"‎ (از theme-init.js و دکمه‌ی هدر)
+   - اگر JavaScript خاموش باشد، تنظیم سیستم‌عامل رعایت می‌شود.
+   ========================================================= */
+
+:root {
+    --color-heading: #1E1B4B;
+    --color-link: #4F46E5;
+    --color-link-2: #6D28D9;
+    --color-link-strong: #3730A3;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --color-primary: #5B5FEF;
+    --color-primary-dark: #4344C9;
+    --color-primary-light: #23275A;
+    --color-secondary: #8B5CF6;
+    --color-secondary-dark: #7C3AED;
+    --color-secondary-light: #2D2150;
+    --color-accent: #F59E0B;
+    --color-accent-light: #3A2D0E;
+    --color-background: #0E1022;
+    --color-surface: #161935;
+    --color-surface-soft: #1D2142;
+    --color-text: #ECEEFF;
+    --color-text-secondary: #B6BBD8;
+    --color-text-muted: #9096B8;
+    --color-success: #22C55E;
+    --color-success-light: #10301C;
+    --color-warning-light: #3A2D0E;
+    --color-danger: #FB7185;
+    --color-danger-light: #3B1422;
+    --color-info: #60A5FA;
+    --color-info-light: #13264A;
+    --color-border: #2B3059;
+    --color-border-dark: #3C4274;
+    --color-heading: #F4F5FF;
+    --color-link: #A5B4FC;
+    --color-link-2: #C4B5FD;
+    --color-link-strong: #C7D2FE;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+        --color-primary: #5B5FEF;
+        --color-primary-dark: #4344C9;
+        --color-primary-light: #23275A;
+        --color-secondary: #8B5CF6;
+        --color-secondary-dark: #7C3AED;
+        --color-secondary-light: #2D2150;
+        --color-accent: #F59E0B;
+        --color-accent-light: #3A2D0E;
+        --color-background: #0E1022;
+        --color-surface: #161935;
+        --color-surface-soft: #1D2142;
+        --color-text: #ECEEFF;
+        --color-text-secondary: #B6BBD8;
+        --color-text-muted: #9096B8;
+        --color-success: #22C55E;
+        --color-success-light: #10301C;
+        --color-warning-light: #3A2D0E;
+        --color-danger: #FB7185;
+        --color-danger-light: #3B1422;
+        --color-info: #60A5FA;
+        --color-info-light: #13264A;
+        --color-border: #2B3059;
+        --color-border-dark: #3C4274;
+        --color-heading: #F4F5FF;
+        --color-link: #A5B4FC;
+        --color-link-2: #C4B5FD;
+        --color-link-strong: #C7D2FE;
+        color-scheme: dark;
+    }
 }

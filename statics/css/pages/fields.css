@@ -10,7 +10,7 @@
     position: relative;
     overflow: hidden;
     padding: 100px 20px;
-    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-surface-soft));
 }
 
 .fields-hero::before {
@@ -33,22 +33,22 @@
 }
 
 .fields-hero-content h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     line-height: 1.7;
-    color: #173b57;
+    color: var(--color-heading);
     margin: 20px 0;
     font-weight: 900;
 }
 
 .fields-hero-content h1 span {
-    color: #13aeb3;
+    color: var(--color-link-2);
 }
 
 .fields-hero-content p {
     max-width: 650px;
     margin: 0 auto 30px;
-    color: #647789;
-    font-size: 17px;
+    color: var(--color-text-secondary);
+    font-size: 1.062rem;
     line-height: 2.2;
 }
 
@@ -56,14 +56,14 @@
 /* ================= INTRODUCTION ================= */
 
 .fields-introduction {
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
 
 /* ================= FIELDS LIST ================= */
 
 .fields-list-section {
-    background: #f5fafc;
+    background: var(--color-surface-soft);
 }
 
 .fields-grid {
@@ -81,8 +81,8 @@
     width: 100%;
     padding: 65px 25px;
     text-align: center;
-    background: #ffffff;
-    border: 1px dashed #c9dfe5;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border-dark);
     border-radius: 24px;
 }
 
@@ -94,20 +94,20 @@
     justify-content: center;
     margin: 0 auto 22px;
     border-radius: 22px;
-    background: #e4f8f7;
-    color: #13aeb3;
-    font-size: 35px;
+    background: var(--color-secondary-light);
+    color: var(--color-link-2);
+    font-size: 2.188rem;
 }
 
 .fields-empty-state h3 {
-    color: #173b57;
-    font-size: 21px;
+    color: var(--color-heading);
+    font-size: 1.312rem;
     margin-bottom: 15px;
 }
 
 .fields-empty-state p {
-    color: #8193a2;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2.2;
     max-width: 500px;
     margin: auto;
@@ -117,7 +117,7 @@
 /* ================= BENEFITS ================= */
 
 .fields-benefits {
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
 .benefits-grid {
@@ -129,8 +129,8 @@
 
 .benefit-card {
     padding: 32px 27px;
-    background: #f7fbfd;
-    border: 1px solid #e8f0f3;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
     border-radius: 22px;
     transition: transform 0.3s ease,
                 box-shadow 0.3s ease;
@@ -147,23 +147,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e4f8f7;
-    color: #0ca6a9;
+    background: var(--color-secondary-light);
+    color: var(--color-link-2);
     border-radius: 18px;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 900;
     margin-bottom: 22px;
 }
 
 .benefit-card h3 {
-    color: #173b57;
-    font-size: 19px;
+    color: var(--color-heading);
+    font-size: 1.188rem;
     margin-bottom: 14px;
 }
 
 .benefit-card p {
-    color: #738494;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2.2;
 }
 
@@ -171,7 +171,7 @@
 /* ================= CTA ================= */
 
 .fields-cta {
-    background: #eaf8fa;
+    background: var(--color-primary-light);
 }
 
 .fields-cta-content {
@@ -182,15 +182,15 @@
 }
 
 .fields-cta-content h2 {
-    color: #173b57;
-    font-size: clamp(25px, 4vw, 36px);
+    color: var(--color-heading);
+    font-size: clamp(1.562rem, 4vw, 2.25rem);
     line-height: 1.8;
     margin-bottom: 15px;
 }
 
 .fields-cta-content p {
-    color: #718494;
-    font-size: 15px;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
     line-height: 2.2;
     margin-bottom: 25px;
 }
@@ -218,7 +218,7 @@
     }
 
     .fields-hero-content p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .fields-grid,
@@ -240,7 +240,7 @@
     }
 
     .fields-empty-state h3 {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
 }

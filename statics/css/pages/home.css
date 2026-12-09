@@ -37,15 +37,15 @@
     margin-bottom: 25px;
     border-radius: 50px;
     background: rgba(32, 190, 180, 0.12);
-    color: var(--color-primary);
-    font-size: 14px;
+    color: var(--color-link);
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
 .hero-title {
     max-width: 600px;
     margin-bottom: 25px;
-    font-size: clamp(36px, 4vw, 58px);
+    font-size: clamp(2.25rem, 4vw, 3.625rem);
     font-weight: 850;
     line-height: 1.65;
     color: var(--color-text);
@@ -53,14 +53,14 @@
 
 .hero-title span {
     display: inline-block;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .hero-description {
     max-width: 530px;
     margin-bottom: 32px;
     color: var(--color-text-muted);
-    font-size: 17px;
+    font-size: 1.062rem;
     line-height: 2.2;
 }
 
@@ -86,13 +86,13 @@
 
 .hero-stat strong {
     color: var(--color-text);
-    font-size: 19px;
+    font-size: 1.188rem;
     font-weight: 800;
 }
 
 .hero-stat span {
     color: var(--color-text-muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 
@@ -139,19 +139,19 @@
     border-radius: 28px;
     background: var(--color-primary);
     color: #ffffff;
-    font-size: 48px;
+    font-size: 3rem;
     font-weight: 900;
 }
 
 .placeholder-title {
     color: var(--color-text);
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 800;
 }
 
 .placeholder-description {
     color: var(--color-text-muted);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .hero-decoration {
@@ -193,22 +193,22 @@
 .section-eyebrow {
     display: inline-block;
     margin-bottom: 12px;
-    color: var(--color-primary);
-    font-size: 14px;
+    color: var(--color-link);
+    font-size: 0.875rem;
     font-weight: 750;
 }
 
 .section-title {
     margin-bottom: 15px;
     color: var(--color-text);
-    font-size: clamp(25px, 3vw, 36px);
+    font-size: clamp(1.562rem, 3vw, 2.25rem);
     font-weight: 850;
     line-height: 1.7;
 }
 
 .section-description {
     color: var(--color-text-muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 2;
 }
 
@@ -267,20 +267,20 @@
     margin-bottom: 20px;
     border-radius: 17px;
     background: rgba(32, 190, 180, 0.12);
-    color: var(--color-primary);
-    font-size: 28px;
+    color: var(--color-link);
+    font-size: 1.75rem;
 }
 
 .quick-access-card h3 {
     margin-bottom: 10px;
     color: var(--color-text);
-    font-size: 17px;
+    font-size: 1.062rem;
     font-weight: 800;
 }
 
 .quick-access-card p {
     color: var(--color-text-muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.9;
 }
 
@@ -313,7 +313,7 @@
 .about-preview-description {
     margin-bottom: 30px;
     color: var(--color-text-muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 2.3;
 }
 
@@ -335,7 +335,7 @@
         rgba(55, 125, 220, 0.08)
     );
     color: var(--color-text-muted);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
 }
 
@@ -413,7 +413,7 @@
     padding: 85px 0;
     background: linear-gradient(
         120deg,
-        #168fba,
+        #4F46E5,
         #20beb4
     );
 }
@@ -432,7 +432,7 @@
 .cta-content h2 {
     margin-bottom: 18px;
     color: #ffffff;
-    font-size: clamp(27px, 3vw, 40px);
+    font-size: clamp(1.688rem, 3vw, 2.5rem);
     font-weight: 850;
     line-height: 1.7;
 }
@@ -440,7 +440,7 @@
 .cta-content p {
     margin-bottom: 30px;
     color: rgba(255, 255, 255, 0.9);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 2;
 }
 
@@ -452,9 +452,9 @@
     padding: 12px 30px;
     border: 1px solid #ffffff;
     border-radius: 12px;
-    background: #ffffff;
-    color: #168fba;
-    font-size: 15px;
+    background: var(--color-surface);
+    color: var(--color-link);
+    font-size: 0.9375rem;
     font-weight: 800;
     text-decoration: none;
     transition:
@@ -546,11 +546,11 @@
     }
 
     .hero-title {
-        font-size: 36px;
+        font-size: 2.25rem;
     }
 
     .hero-description {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .hero-media {
@@ -592,11 +592,11 @@
 @media (max-width: 576px) {
 
     .hero-title {
-        font-size: 31px;
+        font-size: 1.938rem;
     }
 
     .hero-badge {
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 
     .hero-actions {
@@ -613,11 +613,11 @@
     }
 
     .hero-stat strong {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .hero-stat span {
-        font-size: 11px;
+        font-size: 0.6875rem;
     }
 
     .hero-media {
@@ -632,11 +632,11 @@
     .placeholder-icon {
         width: 70px;
         height: 70px;
-        font-size: 38px;
+        font-size: 2.375rem;
     }
 
     .placeholder-title {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
 
     .quick-access-grid {
@@ -650,17 +650,17 @@
     }
 
     .quick-access-card h3 {
-        font-size: 14px;
+        font-size: 0.875rem;
     }
 
     .quick-access-card p {
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 
     .quick-access-icon {
         width: 45px;
         height: 45px;
-        font-size: 23px;
+        font-size: 1.438rem;
     }
 
     .fields-grid,
@@ -673,7 +673,7 @@
     }
 
     .section-title {
-        font-size: 26px;
+        font-size: 1.625rem;
     }
 
 }
@@ -682,7 +682,7 @@
 @media (max-width: 380px) {
 
     .hero-title {
-        font-size: 27px;
+        font-size: 1.688rem;
     }
 
     .quick-access-grid {
@@ -728,3 +728,224 @@
 /* =========================================================
    END OF HOME PAGE STYLES
    ========================================================= */
+
+
+/* =========================================================
+   99. DESIGN #4 — «مدرن و پویا»
+   اشکال مورب در hero، عکس سمت راست، بخش سرمه‌ای رشته‌ها
+   ========================================================= */
+
+/* ---------- HERO ---------- */
+
+.hero-section {
+    padding: 0;
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-light) 100%);
+}
+
+/* اشکال هندسی گوشه‌ی چپ (آبی بالا، فیروزه‌ای پایین) */
+.hero-section::before,
+.hero-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    top: 0;
+    width: 22%;
+    height: 38%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.hero-section::after {
+    bottom: 0;
+    width: 16%;
+    height: 30%;
+    background: linear-gradient(45deg, var(--color-secondary) 0%, #8B5CF6 100%);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+/* متن سمت چپ، عکس سمت راست (مثل طرح)؛ متن همچنان راست‌به‌چپ است */
+.hero-container {
+    direction: ltr;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0;
+    align-items: stretch;
+    min-height: 560px;
+    max-width: none;          /* تمام‌عرض؛ عکس به لبه‌ی راست می‌رسد */
+    padding: 0;
+    margin-inline: 0;
+    width: 100%;
+}
+
+.hero-content {
+    direction: rtl;
+    align-self: center;
+    padding: 70px 40px 70px 8%;
+}
+
+.hero-title {
+    color: var(--color-link-strong);
+}
+
+.hero-visual {
+    direction: rtl;
+    position: relative;
+    z-index: 0;
+    display: flex;
+    min-height: 420px;
+}
+
+/* جای عکس: تا رسیدن عکس رسمی، سطحی خنثی و صادقانه */
+.hero-visual .hero-image-placeholder {
+    flex: 1;
+    width: auto;
+    min-height: 100%;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+    background: linear-gradient(160deg, #4338CA 0%, #3730A3 55%, #312E81 100%);
+    color: #ffffff;
+}
+
+.hero-visual .hero-image-placeholder p,
+.hero-visual .hero-image-placeholder small {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* وقتی عکس رسمی گذاشته شد */
+.hero-visual .hero-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 900px) {
+
+    .hero-section::before { width: 34%; height: 18%; }
+    .hero-section::after  { display: none; }
+
+    .hero-container {
+        direction: rtl;
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .hero-content { padding: 70px 20px 30px; }
+
+    .hero-visual {
+        min-height: 260px;
+    }
+
+    .hero-visual .hero-image-placeholder,
+    .hero-visual .hero-photo {
+        clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* ---------- FIELDS: بخش سرمه‌ای ---------- */
+
+.fields-section {
+    background: linear-gradient(180deg, #1E1B4B 0%, #14123A 100%);
+    color: #ffffff;
+}
+
+.fields-section .section-title,
+.fields-section .section-subtitle {
+    color: #ffffff;
+}
+
+.fields-section .section-subtitle {
+    opacity: 0.8;
+}
+
+.fields-section .section-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.fields-section .empty-state,
+.fields-section .loading-state {
+    background: color-mix(in srgb, var(--color-surface) 7%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.fields-section .btn-outline {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.fields-section .btn-outline:hover {
+    background: var(--color-surface);
+    color: var(--color-link-strong);
+}
+
+
+/* درباره‌ی مجموعه: متن و دکمه وسط‌چین */
+.about-preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+
+
+/* =========================================================
+   100. جست‌وجوی hero، تیزر و پیش‌نمایش گالری
+   ========================================================= */
+
+.hero-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 460px;
+    min-height: 52px;
+    margin-top: 22px;
+    padding: 0 18px;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font: inherit;
+    text-align: start;
+    cursor: text;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-search:hover { border-color: var(--color-primary); }
+
+.hero-search svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.teaser-box {
+    max-width: 860px;
+    margin-inline: auto;
+    padding: 24px;
+    border: 1px dashed var(--color-border-dark);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.teaser-box:has(video) { padding: 0; border: 0; overflow: hidden; background: #000; }
+.teaser-video { display: block; width: 100%; max-height: 520px; background: #000; }
+
+.gallery-preview-more { margin-top: 24px; text-align: center; }

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>پیش‌ثبت‌نام | هنرستان دارالفنون</title>
+
+    <meta name="description"
+          content="پیش‌ثبت‌نام در هنرستان دارالفنون و پیگیری وضعیت درخواست با کد پیگیری.">
+
+    <meta name="robots" content="index, follow">
+
+
+    <!-- اتصال به فایل‌های CSS -->
+    <link rel="icon" href="/statics/images/logo/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/statics/images/logo/favicon-32.png">
+    <link rel="apple-touch-icon" href="/statics/images/logo/apple-touch-icon.png">
+        <link rel="preload" href="/statics/fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/statics/css/main.css">
+    <link rel="stylesheet" href="/statics/css/responsive.css">
+
+    <!-- BACKEND CONNECTION:
+         در صورت تغییر ساختار هدر، هماهنگی با components/header.css انجام شود.
+    -->
+    <link rel="stylesheet" href="/statics/css/components/header.css">
+    <link rel="stylesheet" href="/statics/css/components/footer.css">
+
+    <!-- استایل اختصاصی صفحه اطلاعیه‌ها -->
+    <link rel="stylesheet" href="/statics/css/pages/pre-registration.css">
+
+    <link rel="stylesheet" href="/statics/css/components/buttons.css">
+    <link rel="stylesheet" href="/statics/css/components/cards.css">
+    <link rel="stylesheet" href="/statics/css/components/search.css">
+
+    <!-- SEO: Open Graph / Twitter. TODO (AVSBRA): og:url و og:image پس از قطعی‌شدن دامنه و تصویر رسمی اضافه شوند. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="هنرستان دارالفنون">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="پیش‌ثبت‌نام | هنرستان دارالفنون">
+    <meta property="og:description" content="پیش‌ثبت‌نام در هنرستان دارالفنون و پیگیری وضعیت درخواست با کد پیگیری.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="پیش‌ثبت‌نام | هنرستان دارالفنون">
+    <meta name="twitter:description" content="پیش‌ثبت‌نام در هنرستان دارالفنون و پیگیری وضعیت درخواست با کد پیگیری.">
+    <meta name="theme-color" content="#4F46E5">
+    <script src="/statics/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/statics/css/components/ui.css">
+</head>
+
+<body data-page="pre-registration">
+
+    <!-- IMPORTANT: لینک پرش به محتوا برای کاربران صفحه‌کلید و صفحه‌خوان -->
+    <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <!-- BRAND -->
+            <a href="/" class="header-brand"
+               aria-label="صفحه اصلی هنرستان دارالفنون">
+                <!-- لوگوی رسمی: statics/images/logo/logo-mark.png (فقط نماد؛ نام هنرستان کنار آن به‌صورت متن است) -->
+                <div class="header-brand-logo header-brand-logo--image">
+                    <img src="/statics/images/logo/logo-mark.png" alt="" width="48" height="48" decoding="async">
+                </div>
+                <div class="header-brand-text">
+                    <span class="header-brand-title">
+                        هنرستان دارالفنون
+                    </span>
+                    <span class="header-brand-subtitle">
+                        دانش، مهارت، آینده
+                    </span>
+                </div>
+            </a>
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="header-nav"
+                 aria-label="منوی اصلی">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item">
+                        <a href="/" class="header-nav-link">
+                            صفحه اصلی
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/about" class="header-nav-link">
+                            درباره ما
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/fields" class="header-nav-link">
+                            رشته‌ها
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/teachers" class="header-nav-link">
+                            مدرسان
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/news" class="header-nav-link">
+                            اخبار
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/announcements" class="header-nav-link">
+                            اطلاعیه‌ها
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/library" class="header-nav-link">
+                            کتابخانه
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/gallery" class="header-nav-link">
+                            گالری
+                        </a>
+                    </li>
+                    <li class="header-nav-item">
+                        <a href="/contact" class="header-nav-link">
+                            ارتباط با ما
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+                <button type="button" class="header-search-toggle" aria-label="جست‌وجو در سایت" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </button>
+                <a href="/pre-registration"
+                   class="header-contact-btn">
+                    پیش‌ثبت‌نام
+                </a>
+                <!-- MOBILE MENU BUTTON -->
+                <button
+                    class="header-menu-toggle"
+                    type="button"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="mobile-navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- MOBILE NAVIGATION -->
+        <nav class="mobile-nav"
+             id="mobile-navigation"
+             aria-label="منوی موبایل"
+             aria-hidden="true">
+            <ul class="mobile-nav-list">
+                <li>
+                    <a href="/" class="mobile-nav-link">
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li>
+                    <a href="/about" class="mobile-nav-link">
+                        درباره ما
+                    </a>
+                </li>
+                <li>
+                    <a href="/fields" class="mobile-nav-link">
+                        رشته‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/teachers" class="mobile-nav-link">
+                        مدرسان
+                    </a>
+                </li>
+                <li>
+                    <a href="/news" class="mobile-nav-link">
+                        اخبار
+                    </a>
+                </li>
+                <li>
+                    <a href="/announcements" class="mobile-nav-link">
+                        اطلاعیه‌ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/library" class="mobile-nav-link">
+                        کتابخانه
+                    </a>
+                </li>
+                <li>
+                    <a href="/gallery" class="mobile-nav-link">
+                        گالری
+                    </a>
+                </li>
+                <li>
+                    <a href="/status" class="mobile-nav-link">
+                        وضعیت و اطلاعیه‌های مهم
+                    </a>
+                </li>
+                                <li>
+                    <a href="/pre-registration" class="mobile-nav-contact">
+                        پیش‌ثبت‌نام
+                    </a>
+                </li>
+                <li>
+                    <a href="/contact" class="mobile-nav-contact">
+                        ارتباط با ما
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main id="main-content">
+
+<nav class="breadcrumb" aria-label="مسیر صفحه">
+        <ol>
+            <li><a href="/">صفحه اصلی</a></li>
+            <li aria-current="page">پیش‌ثبت‌نام</li>
+        </ol>
+    </nav>
+
+        <section class="prereg-hero">
+            <div class="container">
+                <h1>پیش‌ثبت‌نام <span>آنلاین</span></h1>
+                <p>اطلاعات اولیه را وارد کنید تا درخواست شما توسط هنرستان بررسی شود. این یک پیش‌ثبت‌نام است، نه ثبت‌نام قطعی.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+
+                <div class="prereg-card">
+                    <h2>فرم پیش‌ثبت‌نام</h2>
+
+                    <p class="form-message" id="prereg-message" hidden></p>
+
+                    <!-- BACKEND CONNECTION: POST /api/pre-registrations (پیشنهادی؛ تا تأیید قرارداد غیرفعال) -->
+                    <form id="prereg-form" novalidate>
+                        <div class="prereg-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="first_name">نام <span class="form-required" aria-hidden="true">*</span></label>
+                            <input class="form-control" id="first_name" name="first_name" type="text" required autocomplete="given-name" maxlength="50">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="last_name">نام خانوادگی <span class="form-required" aria-hidden="true">*</span></label>
+                            <input class="form-control" id="last_name" name="last_name" type="text" required autocomplete="family-name" maxlength="50">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="national_code">کد ملی <span class="form-required" aria-hidden="true">*</span></label>
+                            <input class="form-control" id="national_code" name="national_code" type="text" required aria-describedby="national_code-hint" inputmode="numeric" autocomplete="off" maxlength="10" dir="ltr">
+                            <p class="form-hint" id="national_code-hint">ده رقم، بدون فاصله.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="birth_date">تاریخ تولد <span class="form-required" aria-hidden="true">*</span></label>
+                            <input class="form-control" id="birth_date" name="birth_date" type="text" required aria-describedby="birth_date-hint" inputmode="numeric" autocomplete="bday" placeholder="۱۳۸۹/۰۵/۱۲" dir="ltr">
+                            <p class="form-hint" id="birth_date-hint">به شکل سال/ماه/روز شمسی.</p>
+                        </div>
+                        <div class="form-group prereg-full">
+                            <label class="form-label" for="field_id">رشته‌ی موردنظر <span class="form-required" aria-hidden="true">*</span></label>
+                            <select class="form-control" id="field_id" name="field_id" required aria-describedby="prereg-field-hint">
+                                <option value="">انتخاب کنید</option>
+                            </select>
+                            <p class="form-hint" id="prereg-field-hint">فقط رشته‌های فعال هنرستان نمایش داده می‌شود.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="guardian_name">نام ولی <span class="form-required" aria-hidden="true">*</span></label>
+                            <input class="form-control" id="guardian_name" name="guardian_name" type="text" required autocomplete="off" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="guardian_phone">موبایل ولی <span class="form-required" aria-hidden="true">*</span></label>
+                            <input class="form-control" id="guardian_phone" name="guardian_phone" type="tel" required inputmode="tel" autocomplete="tel" dir="ltr" maxlength="11">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="student_phone">موبایل دانش‌آموز (اختیاری)</label>
+                            <input class="form-control" id="student_phone" name="student_phone" type="tel" inputmode="tel" dir="ltr" maxlength="11">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="previous_school">مدرسه‌ی قبلی (اختیاری)</label>
+                            <input class="form-control" id="previous_school" name="previous_school" type="text" maxlength="100">
+                        </div>
+                        <div class="form-group prereg-full">
+                            <label class="form-label" for="notes">توضیحات (اختیاری)</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" maxlength="500"></textarea>
+                        </div>
+                        <div class="form-group prereg-full">
+                            <label class="form-label" for="documents">مدارک (اختیاری)</label>
+                            <input class="form-control form-file" id="documents" name="documents" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" aria-describedby="documents-hint">
+                            <p class="form-hint" id="documents-hint">فایل PDF، JPG یا PNG؛ حداکثر ۵ فایل و هر کدام تا ۵ مگابایت.</p>
+                        </div>
+                        <div class="form-group prereg-full form-check">
+                            <input id="consent" name="consent" type="checkbox" required>
+                            <label for="consent">صحت اطلاعات را تأیید می‌کنم و با بررسی پیش‌ثبت‌نام موافقم. <span class="form-required" aria-hidden="true">*</span></label>
+                        </div>
+                            <!-- ضدربات: کاربران واقعی این فیلد را نمی‌بینند و پر نمی‌کنند -->
+                            <div class="hp-field" aria-hidden="true">
+                                <label for="website">وب‌سایت</label>
+                                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">ارسال پیش‌ثبت‌نام</button>
+
+                        <p class="prereg-privacy">
+                            اطلاعات شما فقط برای بررسی پیش‌ثبت‌نام استفاده می‌شود و در صفحه‌های عمومی یا نتایج جست‌وجو نمایش داده نمی‌شود.
+                        </p>
+                    </form>
+                </div>
+
+                <div class="prereg-card">
+                    <h2>پیگیری وضعیت درخواست</h2>
+
+                    <p class="form-message" id="status-message" hidden></p>
+
+                    <!-- BACKEND CONNECTION: POST /api/pre-registrations/status -->
+                    <form id="status-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="status-code">کد پیگیری</label>
+                            <input class="form-control" id="status-code" name="code" type="text" maxlength="40" autocomplete="off" dir="ltr">
+                        </div>
+                        <button type="submit" class="btn btn-outline">مشاهده‌ی وضعیت</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+                <h2 class="footer-brand-title">هنرستان دارالفنون</h2>
+                <p class="footer-description">دانش، مهارت، آینده</p>
+                <p class="footer-description">وب‌سایت رسمی هنرستان دارالفنون شهر بن.</p>
+            </div>
+
+            <!-- FOOTER LINKS -->
+            <div class="footer-links">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="/">صفحه اصلی</a></li>
+                    <li><a href="/about">درباره ما</a></li>
+                    <li><a href="/fields">رشته‌ها</a></li>
+                    <li><a href="/teachers">مدرسان</a></li>
+                    <li><a href="/news">اخبار</a></li>
+                    <li><a href="/announcements">اطلاعیه‌ها</a></li>
+                    <li><a href="/library">کتابخانه</a></li>
+                    <li><a href="/gallery">گالری</a></li>
+                    <li><a href="/status">وضعیت و اطلاعیه‌های مهم</a></li>
+                    <li><a href="/pre-registration">پیش‌ثبت‌نام</a></li>
+                    <li><a href="/contact">ارتباط با ما</a></li>
+                    <li><a href="/developers">توسعه‌دهندگان سایت</a></li>
+                </ul>
+            </div>
+
+            <!-- FOOTER CONTACT -->
+            <div class="footer-contact">
+                <h3>ارتباط با ما</h3>
+
+                <!-- EDIT HERE:
+                     نشانی و شماره تماس رسمی هنرستان (تأییدشده).
+                     در صورت تغییر، این مقدار را در همه صفحات (ابتدا
+                     contact.html و این فوتر) هماهنگ تغییر دهید.
+                -->
+                <address class="footer-address">
+                    شهرکرد، شهرستان بن، بلوار کشاورز، جنب خانه معلم بن
+                </address>
+
+                <p>
+                    <a class="footer-phone" href="tel:03833723750" dir="ltr">03833723750</a>
+                    <button type="button" class="btn-small footer-copy" data-copy="03833723750">کپی شماره</button>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>تمامی حقوق این وب‌سایت متعلق به هنرستان دارالفنون است.</p>
+                <p>© <span id="current-year" data-current-year>2026</span> هنرستان دارالفنون</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button type="button" id="back-to-top" class="back-to-top"
+            aria-label="بازگشت به بالای صفحه">↑</button>
+
+
+
+    <!-- فایل JavaScript اصلی -->
+
+    <!-- JavaScript اختصاصی اطلاعیه‌ها -->
+
+    <!-- DO NOT REMOVE: اسکریپت اصلی؛ هدر، فوتر و منطق صفحه را راه‌اندازی می‌کند. -->
+    <script type="module" src="/statics/js/main.js"></script>
+
+</body>
+
+</html>

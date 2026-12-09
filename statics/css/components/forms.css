@@ -19,12 +19,12 @@
 
 .form-label {
     color: var(--color-text);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 750;
 }
 
 .form-required {
-    color: #dc4545;
+    color: #E11D48;
     margin-right: 3px;
 }
 
@@ -44,7 +44,7 @@
     background: var(--color-background);
     color: var(--color-text);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.875rem;
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
@@ -111,7 +111,7 @@ select.form-control option {
 
 .form-check label {
     color: var(--color-text);
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.8;
     cursor: pointer;
 }
@@ -124,19 +124,19 @@ select.form-control option {
 
 .form-hint {
     color: var(--color-text-muted);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.8;
 }
 
 .form-error {
-    color: #dc4545;
-    font-size: 12px;
+    color: #E11D48;
+    font-size: 0.75rem;
     line-height: 1.8;
 }
 
 .form-success {
-    color: #22a66a;
-    font-size: 12px;
+    color: #16A34A;
+    font-size: 0.75rem;
     line-height: 1.8;
 }
 
@@ -147,7 +147,7 @@ select.form-control option {
    ========================================================= */
 
 .form-control.is-invalid {
-    border-color: #dc4545;
+    border-color: #E11D48;
 }
 
 .form-control.is-invalid:focus {
@@ -155,7 +155,7 @@ select.form-control option {
 }
 
 .form-control.is-valid {
-    border-color: #22a66a;
+    border-color: #16A34A;
 }
 
 .form-control:disabled {
@@ -245,7 +245,7 @@ select.form-control option {
 .vote-option label {
     flex: 1;
     color: var(--color-text);
-    font-size: 14px;
+    font-size: 0.875rem;
     cursor: pointer;
 }
 

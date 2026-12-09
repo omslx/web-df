@@ -1,0 +1,24 @@
+/* =========================================================
+   STATUS PAGE (اطلاع‌رسانی تعطیلی و تغییر وضعیت)
+   ========================================================= */
+
+.status-hero { padding: 80px 0 50px; text-align: center; background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-light) 100%); }
+.status-hero h1 { margin-bottom: 14px; font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 850; color: var(--color-heading); }
+.status-hero p { max-width: 640px; margin-inline: auto; padding-inline: 20px; line-height: 2; color: var(--color-text-secondary); }
+
+.status-block + .status-block { margin-top: 56px; }
+.status-block h2 { margin-bottom: 20px; font-size: 1.5rem; color: var(--color-heading); }
+
+.status-list { display: grid; gap: 16px; }
+.status-card { padding: 22px 24px; border: 1px solid var(--color-border); border-inline-start: 6px solid var(--color-primary); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.status-closure { border-inline-start-color: var(--color-danger); }
+.status-hours_change { border-inline-start-color: var(--color-accent); }
+.status-remote_learning { border-inline-start-color: var(--color-info); }
+.status-badge { display: inline-block; margin-bottom: 8px; padding: 2px 12px; border-radius: var(--radius-full); background: var(--color-primary-light); color: var(--color-link); font-size: 0.8125rem; font-weight: 700; }
+.status-title { margin-bottom: 8px; font-size: 1.25rem; font-weight: 800; color: var(--color-heading); }
+.status-message { margin: 0 0 8px; line-height: 2; color: var(--color-text-secondary); }
+.status-dates { margin: 0; font-size: 0.875rem; color: var(--color-text-muted); }
+
+/* بخش برجسته‌ی صفحه‌ی اصلی */
+.home-status { padding: 28px 0; background: var(--color-accent-light); }
+.home-status[hidden] { display: none; }

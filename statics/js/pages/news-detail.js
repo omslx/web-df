@@ -14,7 +14,7 @@
 
 import { getNewsItem, APIError } from "../api.js";
 import { formatDate, isValidDate } from "../utils/date.js";
-import { safeImageSource } from "../utils/helpers.js";
+import { safeImageSource, el } from "../utils/helpers.js";
 
 const NEWS_PLACEHOLDER = "/statics/images/placeholders/news-placeholder.svg";
 
@@ -44,6 +44,47 @@ export function initializeNewsDetailPage() {
                 error.querySelector("p").textContent = errorText;
             }
         }
+    }
+
+
+    /* ---------- اشتراک‌گذاری ---------- */
+    // آدرس فعلی خبر؛ هیچ داده‌ای جز عنوان و آدرس به سرویس‌های بیرونی داده نمی‌شود.
+    function buildShareBar(heading) {
+
+        const bar = document.getElementById("news-share");
+        if (!bar) return;
+
+        const url = window.location.href;
+        const text = `${heading} - هنرستان دارالفنون`;
+        const buttons = [el("span", "share-bar-title", "اشتراک‌گذاری:")];
+
+        if (navigator.share) {
+            const nativeShare = el("button", "btn-small", "اشتراک‌گذاری");
+            nativeShare.type = "button";
+            nativeShare.addEventListener("click", () => {
+                navigator.share({ title: heading, text, url }).catch(() => { /* کاربر لغو کرد */ });
+            });
+            buttons.push(nativeShare);
+        }
+
+        const whatsapp = el("a", "btn-small", "واتساپ");
+        whatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
+
+        const telegram = el("a", "btn-small", "تلگرام");
+        telegram.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+
+        [whatsapp, telegram].forEach(link => { link.target = "_blank"; link.rel = "noopener noreferrer"; });
+
+        const copy = el("button", "btn-small", "کپی لینک");
+        copy.type = "button";
+        copy.addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText(url); copy.textContent = "کپی شد ✓"; }
+            catch { copy.textContent = "کپی نشد"; }
+            setTimeout(() => { copy.textContent = "کپی لینک"; }, 2000);
+        });
+
+        bar.replaceChildren(...buttons, whatsapp, telegram, copy);
+        bar.hidden = false;
     }
 
     function render(news) {
@@ -83,6 +124,8 @@ export function initializeNewsDetailPage() {
             p.textContent = text;
             return p;
         }));
+
+        buildShareBar(heading);
 
         // TODO (BACKEND CONNECTION): خبرهای مرتبط فقط با داده‌ی واقعی API.
     }

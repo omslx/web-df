@@ -230,3 +230,29 @@ export function clearFormErrors(form) {
 /* =========================================================
    END OF VALIDATION
    ========================================================= */
+
+/* =========================================================
+   12. IRANIAN NATIONAL CODE (کد ملی)
+   ---------------------------------------------------------
+   فقط بررسی ساختار (رقم کنترل). اعتبارسنجی نهایی در بک‌اند انجام شود.
+   ========================================================= */
+
+export function normalizeDigits(value) {
+    return String(value ?? "")
+        .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+        .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+
+export function isValidIranianNationalCode(value) {
+
+    const code = normalizeDigits(value).trim();
+
+    if (!/^\d{10}$/.test(code)) return false;
+    if (/^(\d)\1{9}$/.test(code)) return false;
+
+    const sum = [...code.slice(0, 9)].reduce((total, digit, index) => total + Number(digit) * (10 - index), 0);
+    const remainder = sum % 11;
+    const check = Number(code[9]);
+
+    return remainder < 2 ? check === remainder : check === 11 - remainder;
+}

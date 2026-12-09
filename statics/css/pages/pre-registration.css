@@ -1,0 +1,26 @@
+/* =========================================================
+   PRE-REGISTRATION PAGE (پیش‌ثبت‌نام)
+   ========================================================= */
+
+.prereg-hero { padding: 80px 0 50px; text-align: center; background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-light) 100%); }
+.prereg-hero h1 { margin-bottom: 14px; font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 850; color: var(--color-heading); }
+.prereg-hero p { max-width: 640px; margin-inline: auto; padding-inline: 20px; line-height: 2; color: var(--color-text-secondary); }
+
+.prereg-card { max-width: 820px; margin-inline: auto; padding: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-md); }
+.prereg-card + .prereg-card { margin-top: 32px; }
+.prereg-card h2 { margin-bottom: 20px; font-size: 1.375rem; color: var(--color-heading); }
+
+.prereg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+@media (max-width: 700px) { .prereg-grid { grid-template-columns: 1fr; } .prereg-card { padding: 22px 18px; } }
+.prereg-full { grid-column: 1 / -1; }
+
+.form-message { margin: 0 0 20px; padding: 14px 18px; border-radius: var(--radius-md); line-height: 1.9; }
+.form-message[hidden] { display: none; }
+.form-message-info { background: var(--color-info-light); color: var(--color-text); }
+.form-message-error { background: var(--color-danger-light); color: var(--color-text); }
+.form-message-success { background: var(--color-success-light); color: var(--color-text); }
+.tracking-code { display: inline-block; margin-top: 6px; padding: 6px 16px; border-radius: var(--radius-md); background: var(--color-surface); font-size: 1.25rem; letter-spacing: 2px; direction: ltr; }
+
+.hp-field { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.prereg-privacy { margin-top: 18px; font-size: 0.875rem; line-height: 1.9; color: var(--color-text-muted); }

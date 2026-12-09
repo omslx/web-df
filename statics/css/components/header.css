@@ -89,6 +89,13 @@
     object-fit: contain;
 }
 
+.header-brand-logo--image {
+    /* لوگوی رسمی سرمه‌ای است؛ کاشی روشن آن را در هر دو تم خوانا نگه می‌دارد. */
+    background-color: #FFFFFF;
+    padding: 4px;
+    box-shadow: 0 0 0 1px var(--color-border);
+}
+
 .header-brand-text {
     display: flex;
     flex-direction: column;
@@ -96,7 +103,7 @@
 }
 
 .header-brand-title {
-    color: var(--color-primary);
+    color: var(--color-link);
 
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-extrabold);
@@ -163,12 +170,12 @@
 }
 
 .header-nav-link:hover {
-    color: var(--color-primary);
+    color: var(--color-link);
     background-color: var(--color-primary-light);
 }
 
 .header-nav-link.active {
-    color: var(--color-primary);
+    color: var(--color-link);
     font-weight: var(--font-weight-bold);
 }
 
@@ -222,7 +229,7 @@
 }
 
 .header-action-btn:hover {
-    color: var(--color-primary);
+    color: var(--color-link);
     background-color: var(--color-primary-light);
 }
 
@@ -268,7 +275,7 @@
     align-items: center;
     justify-content: center;
 
-    color: var(--color-primary);
+    color: var(--color-link);
 
     background-color: var(--color-primary-light);
 
@@ -341,7 +348,7 @@
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-    color: var(--color-primary);
+    color: var(--color-link);
     background-color: var(--color-primary-light);
 }
 
@@ -432,7 +439,7 @@
     }
 
     .header-brand-subtitle {
-        font-size: 10px;
+        font-size: 0.625rem;
     }
 
     .header-actions {

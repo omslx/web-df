@@ -10,7 +10,7 @@
     position: relative;
     overflow: hidden;
     padding: 90px 20px;
-    background: linear-gradient(135deg, #eaf8ff, #f3fbff);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-surface-soft));
 }
 
 .contact-hero::before {
@@ -34,21 +34,21 @@
 
 .contact-hero-content h1 {
     margin: 20px 0;
-    color: #173b57;
-    font-size: clamp(32px, 5vw, 50px);
+    color: var(--color-heading);
+    font-size: clamp(2rem, 5vw, 3.125rem);
     line-height: 1.7;
     font-weight: 900;
 }
 
 .contact-hero-content h1 span {
-    color: #13aeb3;
+    color: var(--color-link-2);
 }
 
 .contact-hero-content p {
     max-width: 650px;
     margin: auto;
-    color: #647789;
-    font-size: 16px;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
     line-height: 2.2;
 }
 
@@ -56,7 +56,7 @@
 /* ================= MAIN CONTACT SECTION ================= */
 
 .contact-section {
-    background: #f5fafc;
+    background: var(--color-surface-soft);
 }
 
 .contact-grid {
@@ -80,8 +80,8 @@
     align-items: center;
     gap: 18px;
     padding: 24px;
-    background: #ffffff;
-    border: 1px solid #e8f0f3;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 18px;
     transition: transform 0.3s ease,
                 box-shadow 0.3s ease;
@@ -100,20 +100,20 @@
     align-items: center;
     justify-content: center;
     border-radius: 17px;
-    background: #e4f8f7;
-    color: #0ca6a9;
-    font-size: 23px;
+    background: var(--color-secondary-light);
+    color: var(--color-link-2);
+    font-size: 1.438rem;
 }
 
 .contact-info-content h3 {
     margin-bottom: 7px;
-    color: #173b57;
-    font-size: 16px;
+    color: var(--color-heading);
+    font-size: 1rem;
 }
 
 .contact-info-content p {
-    color: #738494;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2;
 }
 
@@ -122,22 +122,22 @@
 
 .contact-form-wrapper {
     padding: 30px;
-    background: #ffffff;
-    border: 1px solid #e8f0f3;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 22px;
     box-shadow: 0 8px 25px rgba(25, 75, 100, 0.04);
 }
 
 .contact-form-wrapper h2 {
     margin-bottom: 12px;
-    color: #173b57;
-    font-size: 23px;
+    color: var(--color-heading);
+    font-size: 1.438rem;
 }
 
 .contact-form-description {
     margin-bottom: 25px;
-    color: #8193a2;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2;
 }
 
@@ -155,7 +155,7 @@
 
 .contact-form label {
     color: #294b63;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
 }
 
@@ -163,20 +163,20 @@
 .contact-form textarea {
     width: 100%;
     padding: 14px 16px;
-    border: 1px solid #dce8ed;
+    border: 1px solid var(--color-border);
     border-radius: 12px;
     outline: none;
-    background: #fbfdfe;
-    color: #173b57;
+    background: var(--color-background);
+    color: var(--color-heading);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.875rem;
     transition: border-color 0.3s ease,
                 box-shadow 0.3s ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    border-color: #13aeb3;
+    border-color: #7C3AED;
     box-shadow: 0 0 0 3px rgba(19, 174, 179, 0.10);
 }
 
@@ -199,19 +199,19 @@
     display: none;
     padding: 13px 16px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.9;
 }
 
 .contact-form-status.success {
     display: block;
-    background: #e8f8ef;
+    background: var(--color-success-light);
     color: #21834d;
 }
 
 .contact-form-status.error {
     display: block;
-    background: #fff0ef;
+    background: var(--color-danger-light);
     color: #c4473e;
 }
 
@@ -231,25 +231,25 @@
     gap: 15px;
     padding: 30px;
     text-align: center;
-    background: #eaf4f7;
+    background: var(--color-surface-soft);
     border: 1px dashed #bdd5dd;
     border-radius: 22px;
 }
 
 .contact-map-placeholder .map-icon {
-    color: #13aeb3;
-    font-size: 42px;
+    color: var(--color-link-2);
+    font-size: 2.625rem;
 }
 
 .contact-map-placeholder h3 {
-    color: #173b57;
-    font-size: 19px;
+    color: var(--color-heading);
+    font-size: 1.188rem;
 }
 
 .contact-map-placeholder p {
     max-width: 450px;
-    color: #738494;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
     line-height: 2;
 }
 
@@ -271,7 +271,7 @@
     }
 
     .contact-hero-content p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .contact-form-wrapper {
@@ -290,7 +290,7 @@
     .contact-info-icon {
         width: 48px;
         height: 48px;
-        font-size: 20px;
+        font-size: 1.25rem;
     }
 
     .contact-form-wrapper {
@@ -298,7 +298,7 @@
     }
 
     .contact-form-wrapper h2 {
-        font-size: 20px;
+        font-size: 1.25rem;
     }
 
     .contact-form button {
