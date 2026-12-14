@@ -1,0 +1,43 @@
+{% extends "admin_v2/base.html" %}
+{% block content %}
+<section id="admin-content" data-resource="{{ resource }}" data-can-write="{{ 'true' if can_write_resource else 'false' }}" data-can-delete="{{ 'true' if is_super_admin else 'false' }}">
+  <div class="a-head">
+    <div><h1>{{ title }}</h1><p>اطلاعات از پایگاه داده خوانده می‌شود؛ هیچ ردیف نمونه‌ای در این صفحه وجود ندارد.</p></div>
+    {% if can_write_resource %}<button type="button" class="a-btn is-primary" id="content-create">افزودن مورد جدید</button>{% endif %}
+  </div>
+  <section class="a-panel" aria-label="فهرست {{ title }}">
+    <div class="a-toolbar">
+      <label class="a-toolbar-search" for="content-search">جست‌وجو
+        <input class="a-input" id="content-search" type="search" placeholder="جست‌وجو در عنوان یا توضیحات" maxlength="100">
+      </label>
+      <label class="a-toolbar-filter" for="content-status">وضعیت
+        <select class="a-input" id="content-status">
+          <option value="all">همه</option>
+          {% if resource in ['news', 'announcements'] %}<option value="published">منتشرشده</option><option value="draft">پیش‌نویس</option>
+          {% elif resource == 'fields' %}<option value="active">فعال</option><option value="inactive">غیرفعال</option>
+          {% else %}<option value="published">قابل‌نمایش</option><option value="draft">پنهان</option>{% endif %}
+        </select>
+      </label>
+      <span class="a-grow"></span><span id="content-count" class="a-toolbar-count">—</span>
+    </div>
+    <div class="a-tablewrap">
+      <table class="a-table"><caption class="sr">فهرست {{ title }}</caption>
+        <thead><tr><th>عنوان</th><th>وضعیت</th><th>آخرین ویرایش</th><th><span class="sr">عملیات</span></th></tr></thead>
+        <tbody id="content-rows"><tr><td colspan="4" class="a-muted-cell">در حال دریافت اطلاعات…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="a-foot"><span id="content-page-label">—</span><div class="a-actions"><button class="a-btn" id="content-prev" type="button" disabled>قبلی</button><button class="a-btn" id="content-next" type="button" disabled>بعدی</button></div></div>
+  </section>
+  <p class="a-feedback" id="content-feedback" role="status" aria-live="polite"></p>
+  {% if can_write_resource %}
+  <dialog class="a-dialog" id="content-dialog" aria-labelledby="content-dialog-title">
+    <form method="dialog" class="a-dialog-card" id="content-form" novalidate>
+      <div class="a-dialog-head"><div><h2 id="content-dialog-title">افزودن مورد</h2><p>فیلدهای فرم پیش از ذخیره در سرور اعتبارسنجی می‌شوند.</p></div><button class="a-icon-btn" value="cancel" aria-label="بستن" formnovalidate>×</button></div>
+      <div class="a-dynamic-fields" id="content-fields"></div>
+      <p class="a-form-error" id="content-form-error" role="alert" hidden></p>
+      <div class="a-dialog-actions"><button class="a-btn" type="button" id="content-cancel">انصراف</button><button class="a-btn is-primary" type="submit" id="content-save">ذخیره</button></div>
+    </form>
+  </dialog>
+  {% endif %}
+</section>
+{% endblock %}

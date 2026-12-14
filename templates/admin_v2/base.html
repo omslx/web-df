@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | پنل مدیریت دارالفنون</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1E1B4B">
+  <link rel="icon" href="/statics/images/logo/favicon.ico" sizes="any">
+  <link rel="preload" href="/statics/fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/statics/css/main.css">
+  <link rel="stylesheet" href="/statics/css/admin.css">
+  <link rel="stylesheet" href="/statics/css/admin-v2.css">
+  <script src="/statics/js/theme-init.js"></script>
+</head>
+<body class="admin admin-v2" data-admin-page="{{ active_page }}">
+<div class="a-shell">
+  <aside class="a-side" id="a-side" aria-label="منوی پنل مدیریت">
+    <a class="a-brand" href="/admin">
+      <span class="a-brand-logo"><img src="/statics/images/logo/logo-mark.png" alt="" width="44" height="44"></span>
+      <span><b>هنرستان دارالفنون</b><small>مدیریت وب‌سایت</small></span>
+    </a>
+    <nav aria-label="بخش‌های پنل">
+      <ul class="a-nav-group">
+        <li class="a-nav-title">نمای کلی</li>
+        <li><a class="a-nav-link" href="/admin" {% if active_page == "dashboard" %}aria-current="page"{% endif %}>داشبورد</a></li>
+      </ul>
+      {% if can_manage_content or is_super_admin %}
+      <ul class="a-nav-group">
+        <li class="a-nav-title">محتوا</li>
+        <li><a class="a-nav-link" href="/admin/news" {% if active_page == "news" %}aria-current="page"{% endif %}>اخبار</a></li>
+        <li><a class="a-nav-link" href="/admin/announcements" {% if active_page == "announcements" %}aria-current="page"{% endif %}>اطلاعیه‌ها</a></li>
+        <li><a class="a-nav-link" href="/admin/teachers" {% if active_page == "teachers" %}aria-current="page"{% endif %}>مدرسان</a></li>
+      </ul>
+      {% endif %}
+      {% if can_manage_education or is_super_admin %}
+      <ul class="a-nav-group">
+        <li class="a-nav-title">آموزش</li>
+        <li><a class="a-nav-link" href="/admin/fields" {% if active_page == "fields" %}aria-current="page"{% endif %}>رشته‌های تحصیلی</a></li>
+      </ul>
+      {% endif %}
+      {% if is_super_admin %}
+      <ul class="a-nav-group">
+        <li class="a-nav-title">سامانه</li>
+        <li><a class="a-nav-link" href="/admin/settings" {% if active_page == "settings" %}aria-current="page"{% endif %}>مدیران و دسترسی‌ها</a></li>
+        <li><a class="a-nav-link" href="/admin/audit" {% if active_page == "audit" %}aria-current="page"{% endif %}>گزارش تغییرات</a></li>
+      </ul>
+      {% endif %}
+    </nav>
+    <div class="a-side-footer"><span class="a-side-status"></span> نشست امن مدیران</div>
+  </aside>
+  <div class="a-main">
+    <header class="a-top">
+      <button type="button" class="a-btn a-menu" aria-controls="a-side" aria-expanded="false">منو</button>
+      <div class="a-top-title">{{ title }}</div>
+      <span class="a-grow"></span>
+      <div class="a-user"><i aria-hidden="true">{{ admin.display_name[:1] }}</i><div>{{ admin.display_name }}<small>{{ admin.role_label }}</small></div></div>
+      <a class="a-btn" href="/" target="_blank" rel="noopener noreferrer">مشاهدهٔ سایت</a>
+      <button type="button" class="a-btn" id="admin-logout">خروج</button>
+    </header>
+    <main id="main-content" class="a-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<div class="a-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/statics/js/admin-v2.js"></script>
+</body>
+</html>

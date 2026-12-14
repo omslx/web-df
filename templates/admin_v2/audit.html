@@ -1,0 +1,10 @@
+{% extends "admin_v2/base.html" %}
+{% block content %}
+<section id="admin-audit">
+  <div class="a-head"><div><h1>گزارش تغییرات</h1><p>رویدادهای مهم ثبت‌شده توسط مدیران سامانه.</p></div></div>
+  <section class="a-panel">
+    <div class="a-tablewrap"><table class="a-table"><thead><tr><th>مدیر</th><th>عملیات</th><th>بخش</th><th>شرح</th><th>زمان</th></tr></thead><tbody id="audit-rows"><tr><td colspan="5" class="a-muted-cell">در حال دریافت اطلاعات…</td></tr></tbody></table></div>
+    <div class="a-foot"><span id="audit-count">—</span></div>
+  </section>
+</section>
+{% endblock %}

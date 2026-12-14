@@ -1,0 +1,23 @@
+{% extends "admin_v2/base.html" %}
+{% block content %}
+<section id="admin-settings">
+  <div class="a-head"><div><h1>مدیران و دسترسی‌ها</h1><p>ساخت حساب، تنظیم نقش و غیرفعال‌کردن دسترسی مدیران.</p></div></div>
+  <div class="a-settings-grid">
+    <section class="a-panel" aria-labelledby="accounts-title">
+      <h2 id="accounts-title">حساب‌های مدیران</h2>
+      <div class="a-tablewrap"><table class="a-table"><thead><tr><th>نام مدیر</th><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>آخرین ورود</th><th>عملیات</th></tr></thead><tbody id="accounts-rows"><tr><td colspan="6" class="a-muted-cell">در حال دریافت اطلاعات…</td></tr></tbody></table></div>
+    </section>
+    <section class="a-panel a-account-create" aria-labelledby="account-create-title">
+      <h2 id="account-create-title">ایجاد مدیر جدید</h2>
+      <form id="admin-account-form" class="a-form-stack" novalidate>
+        <label class="a-field">نام نمایشی<input class="a-input" name="display_name" type="text" minlength="2" maxlength="100" required></label>
+        <label class="a-field">نام کاربری<input class="a-input" name="username" type="text" dir="ltr" minlength="3" maxlength="50" pattern="[A-Za-z0-9_.-]+" required></label>
+        <label class="a-field">رمز عبور موقت<input class="a-input" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><small>حداقل ۱۲ کاراکتر؛ رمز را خارج از کانال امن ارسال نکنید.</small></label>
+        <label class="a-field">نقش<select class="a-input" name="role"><option value="viewer">ناظر</option><option value="content_manager">مدیر محتوا</option><option value="education_manager">مسئول آموزشی</option><option value="admissions_manager">مسئول پذیرش</option><option value="super_admin">مدیر ارشد</option></select></label>
+        <p class="a-form-error" id="account-form-error" role="alert" hidden></p>
+        <button class="a-btn is-primary" type="submit" id="account-create-submit">ایجاد حساب</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "admin_v2/base.html" %}
+{% block content %}
+<div class="a-head">
+  <div><h1>داشبورد</h1><p>نمای کلی وضعیت محتوای منتشرشده و فعالیت مدیران.</p></div>
+  <div class="a-actions"><a class="a-btn is-primary" href="/admin/news">مدیریت اخبار</a></div>
+</div>
+<section class="a-stats a-stats-v2" aria-label="آمار محتوای وب‌سایت" id="dashboard-stats" aria-busy="true">
+  <div class="a-stat"><b data-stat="news_published">—</b><span>خبر منتشرشده <small data-stat-total="news_total"></small></span></div>
+  <div class="a-stat"><b data-stat="announcements_published">—</b><span>اطلاعیهٔ منتشرشده <small data-stat-total="announcements_total"></small></span></div>
+  <div class="a-stat"><b data-stat="fields_active">—</b><span>رشتهٔ فعال <small data-stat-total="fields_total"></small></span></div>
+  <div class="a-stat"><b data-stat="teachers_public">—</b><span>مدرس قابل‌نمایش <small data-stat-total="teachers_total"></small></span></div>
+</section>
+<div class="a-grid a-grid-v2">
+  <section class="a-panel" aria-labelledby="activity-title">
+    <h2 id="activity-title">آخرین فعالیت‌ها</h2>
+    <div class="a-tablewrap"><table class="a-table a-table-compact"><thead><tr><th>مدیر</th><th>شرح تغییر</th><th>زمان</th></tr></thead><tbody id="dashboard-activity"><tr><td colspan="3" class="a-muted-cell">در حال دریافت اطلاعات…</td></tr></tbody></table></div>
+  </section>
+  <section class="a-panel a-panel-note" aria-labelledby="security-title">
+    <h2 id="security-title">وضعیت امنیت</h2>
+    <div class="a-security-list">
+      <p><span class="a-security-dot"></span> دسترسی پنل با نشست امن کنترل می‌شود.</p>
+      <p><span class="a-security-dot"></span> عملیات تغییردهنده نیازمند CSRF token است.</p>
+      <p><span class="a-security-dot"></span> رویدادهای مدیریتی در گزارش تغییرات ثبت می‌شوند.</p>
+    </div>
+    {% if is_super_admin %}<a class="a-btn" href="/admin/audit">مشاهدهٔ گزارش تغییرات</a>{% endif %}
+  </section>
+</div>
+{% endblock %}
