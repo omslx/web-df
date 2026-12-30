@@ -9,16 +9,5 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
 RUN uv sync --frozen --no-dev
 EXPOSE 8000
-CMD [
-  "uv",
-  "run",
-  "--no-sync",
-  "uvicorn",
-  "main:app",
-  "--host",
-  "0.0.0.0",
-  "--port",
-  "8000",
-  "--proxy-headers",
-  "--forwarded-allow-ips=*"
-]
+# admin_app includes main:app plus the admin panel. Railway provides PORT.
+CMD ["sh", "-c", "exec uv run --no-sync uvicorn admin_app:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
